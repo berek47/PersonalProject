@@ -27,7 +27,8 @@ export async function serverFetch<T>(
   const { method = "GET", body, headers = {}, cache = "no-store", revalidate } = options;
 
   const cookieStore = await cookies();
-  const cookieHeader = cookieStore.toString();
+  const allCookies = cookieStore.getAll();
+  const cookieHeader = allCookies.map(c => `${c.name}=${c.value}`).join('; ');
 
   const config: RequestInit = {
     method,
