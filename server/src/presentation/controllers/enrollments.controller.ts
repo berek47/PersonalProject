@@ -60,7 +60,6 @@ export class EnrollmentsController {
         throw new NotFoundError('Course not found');
       }
 
-      // Only instructor of the course or admin can view all enrollments
       if (course.instructorId !== req.user.userId && req.user.role !== 'ADMIN') {
         throw new ForbiddenError('You do not have permission to view course enrollments');
       }
@@ -196,7 +195,6 @@ export class EnrollmentsController {
         throw new NotFoundError('Enrollment not found');
       }
 
-      // Only the enrolled student can update their progress
       if (enrollment.userId !== req.user.userId) {
         throw new ForbiddenError('You do not have permission to update this enrollment');
       }
@@ -234,7 +232,6 @@ export class EnrollmentsController {
         throw new NotFoundError('Enrollment not found');
       }
 
-      // Only the enrolled student or admin can delete enrollment
       if (enrollment.userId !== req.user.userId && req.user.role !== 'ADMIN') {
         throw new ForbiddenError('You do not have permission to delete this enrollment');
       }

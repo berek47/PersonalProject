@@ -30,7 +30,7 @@ export class InstructorController {
       const totalCourses = courses.length;
       const publishedCourses = courses.filter(c => c.status === 'PUBLISHED').length;
 
-      // Calculate total students (unique enrollments across all courses)
+      // Calculate total students
       const allEnrollments = courses.flatMap(c => c.enrollments);
       const uniqueStudentIds = new Set(allEnrollments.map(e => e.userId));
       const totalStudents = uniqueStudentIds.size;
