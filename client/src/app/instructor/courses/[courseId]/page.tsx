@@ -2,15 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { useRouter, useParams } from "next/navigation";
-import {
-  getCourseWithLessons,
-  updateCourse,
-  deleteCourse,
-  createLesson,
-  updateLesson,
-  deleteLesson,
-} from "@/actions/instructor";
-import { getCategories } from "@/actions/categories";
+import { instructorApi, categoriesApi } from "@/lib/api-client";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -118,12 +110,12 @@ export default function CourseEditorPage() {
   useEffect(() => {
     async function fetchData() {
       try {
-        const [courseData, cats] = await Promise.all([
-          getCourseWithLessons(courseId),
-          getCategories(),
+        const [courseData, catsResult] = await Promise.all([
+          instructorApi.getCourseWithLessons(courseId),
+          categoriesApi.getAll(),
         ]);
         setCourse(courseData as Course);
-        setCategories(cats);
+        setCategories(catsResult.data);
         setFormData({
           title: courseData.title,
           slug: courseData.slug,
@@ -147,12 +139,11 @@ export default function CourseEditorPage() {
   async function handleSave() {
     setSaving(true);
     try {
-      await updateCourse(courseId, {
+      await instructorApi.updateCourse(courseId, {
         title: formData.title,
-        slug: formData.slug,
         description: formData.description,
         price: parseFloat(formData.price) || 0,
-        difficulty: formData.difficulty,
+        difficulty: formData.difficulty as "BEGINNER" | "INTERMEDIATE" | "ADVANCED",
         categoryId: formData.categoryId || undefined,
         thumbnail: formData.thumbnail || undefined,
         status: formData.status,
@@ -167,7 +158,7 @@ export default function CourseEditorPage() {
 
   async function handleDelete() {
     try {
-      await deleteCourse(courseId);
+      await instructorApi.deleteCourse(courseId);
       toast.success("Course deleted");
       router.push("/instructor/courses");
     } catch (error: any) {
@@ -202,18 +193,16 @@ export default function CourseEditorPage() {
     setSavingLesson(true);
     try {
       if (editingLesson) {
-        await updateLesson(editingLesson.id, {
+        await instructorApi.updateLesson(editingLesson.id, {
           title: lessonForm.title,
-          slug: lessonForm.slug,
           content: lessonForm.content,
           videoUrl: lessonForm.videoUrl || undefined,
           duration: parseInt(lessonForm.duration) || 0,
         });
         toast.success("Lesson updated!");
       } else {
-        await createLesson(courseId, {
+        await instructorApi.createLesson(courseId, {
           title: lessonForm.title,
-          slug: lessonForm.slug,
           content: lessonForm.content,
           videoUrl: lessonForm.videoUrl || undefined,
           duration: parseInt(lessonForm.duration) || 0,
@@ -222,7 +211,7 @@ export default function CourseEditorPage() {
       }
       setLessonDialogOpen(false);
       // Refresh course data
-      const courseData = await getCourseWithLessons(courseId);
+      const courseData = await instructorApi.getCourseWithLessons(courseId);
       setCourse(courseData as Course);
     } catch (error: any) {
       toast.error(error.message || "Failed to save lesson");
@@ -233,10 +222,9 @@ export default function CourseEditorPage() {
 
   async function handleDeleteLesson(lessonId: string) {
     try {
-      await deleteLesson(lessonId);
+      await instructorApi.deleteLesson(lessonId);
       toast.success("Lesson deleted");
-      // Refresh course data
-      const courseData = await getCourseWithLessons(courseId);
+      const courseData = await instructorApi.getCourseWithLessons(courseId);
       setCourse(courseData as Course);
     } catch (error: any) {
       toast.error(error.message || "Failed to delete lesson");
@@ -245,16 +233,15 @@ export default function CourseEditorPage() {
 
   async function handleToggleLessonPublish(lesson: Lesson) {
     try {
-      await updateLesson(lesson.id, { isPublished: !lesson.isPublished });
+      await instructorApi.updateLesson(lesson.id, { isPublished: !lesson.isPublished });
       toast.success(lesson.isPublished ? "Lesson unpublished" : "Lesson published");
-      const courseData = await getCourseWithLessons(courseId);
+      const courseData = await instructorApi.getCourseWithLessons(courseId);
       setCourse(courseData as Course);
     } catch (error: any) {
       toast.error(error.message || "Failed to update lesson");
     }
   }
 
-  // Auto-generate lesson slug
   useEffect(() => {
     if (!editingLesson) {
       const slug = lessonForm.title
@@ -546,7 +533,6 @@ export default function CourseEditorPage() {
         </TabsContent>
       </Tabs>
 
-      {/* Lesson Dialog */}
       <Dialog open={lessonDialogOpen} onOpenChange={setLessonDialogOpen}>
         <DialogContent className="max-w-2xl">
           <DialogHeader>

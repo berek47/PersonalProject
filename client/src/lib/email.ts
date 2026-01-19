@@ -21,7 +21,7 @@ export async function sendEmail({ to, subject, text, html }: SendEmailValues) {
   });
 }
 
-// Professional email templates
+// Email templates
 export function getVerificationEmailTemplate(verifyUrl: string, userName?: string): string {
   return `
 <!DOCTYPE html>

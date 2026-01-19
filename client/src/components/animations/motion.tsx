@@ -3,7 +3,6 @@
 import { motion, useInView, useMotionValue, useSpring } from "framer-motion";
 import { useEffect, useRef } from "react";
 
-// Fade in from bottom animation
 export function FadeIn({
   children,
   delay = 0,
@@ -27,7 +26,6 @@ export function FadeIn({
   );
 }
 
-// Fade in when element comes into view
 export function FadeInWhenVisible({
   children,
   delay = 0,
@@ -64,7 +62,6 @@ export function FadeInWhenVisible({
   );
 }
 
-// Staggered children animation
 export function StaggerContainer({
   children,
   className = "",
@@ -120,7 +117,6 @@ export function StaggerItem({
   );
 }
 
-// Scale on hover
 export function ScaleOnHover({
   children,
   className = "",
@@ -142,7 +138,6 @@ export function ScaleOnHover({
   );
 }
 
-// Floating animation
 export function FloatingElement({
   children,
   className = "",
@@ -171,7 +166,6 @@ export function FloatingElement({
   );
 }
 
-// Pulse animation
 export function PulseElement({
   children,
   className = "",
@@ -197,7 +191,6 @@ export function PulseElement({
   );
 }
 
-// Rotating element
 export function RotatingElement({
   children,
   className = "",
@@ -222,7 +215,6 @@ export function RotatingElement({
   );
 }
 
-// Counter animation for numbers
 export function AnimatedCounter({
   value,
   duration = 2,
@@ -255,7 +247,6 @@ export function AnimatedCounter({
   return <span ref={ref} className={className}>0</span>;
 }
 
-// Text reveal animation
 export function TextReveal({
   children,
   className = "",
@@ -285,7 +276,6 @@ export function TextReveal({
   );
 }
 
-// Gradient text animation
 export function AnimatedGradientText({
   children,
   className = "",
@@ -310,7 +300,6 @@ export function AnimatedGradientText({
   );
 }
 
-// Slide in animation
 export function SlideIn({
   children,
   className = "",
@@ -345,7 +334,6 @@ export function SlideIn({
   );
 }
 
-// Blur in animation
 export function BlurIn({
   children,
   className = "",
@@ -367,7 +355,6 @@ export function BlurIn({
   );
 }
 
-// Parallax scroll effect
 export function ParallaxSection({
   children,
   className = "",
@@ -390,7 +377,6 @@ export function ParallaxSection({
   );
 }
 
-// Morphing blob background
 export function MorphingBlob({ className = "" }: { className?: string }) {
   return (
     <motion.div
@@ -410,7 +396,6 @@ export function MorphingBlob({ className = "" }: { className?: string }) {
   );
 }
 
-// Sparkle effect
 export function Sparkle({ className = "" }: { className?: string }) {
   return (
     <motion.div

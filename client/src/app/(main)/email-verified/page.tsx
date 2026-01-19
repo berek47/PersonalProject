@@ -44,7 +44,6 @@ export default function EmailVerifiedPage() {
 
   return (
     <div className="relative flex min-h-[80vh] items-center justify-center overflow-hidden px-4">
-      {/* Animated background elements */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <motion.div
           className="absolute -left-20 -top-20 h-72 w-72 rounded-full bg-green-500/20 blur-3xl"
@@ -74,7 +73,6 @@ export default function EmailVerifiedPage() {
         />
       </div>
 
-      {/* Main content */}
       <motion.div
         initial={{ opacity: 0, scale: 0.9 }}
         animate={{ opacity: 1, scale: 1 }}
@@ -82,9 +80,7 @@ export default function EmailVerifiedPage() {
         className="relative z-10 w-full max-w-md"
       >
         <div className="overflow-hidden rounded-2xl border bg-card/80 backdrop-blur-xl shadow-2xl">
-          {/* Header with gradient */}
           <div className="relative bg-gradient-to-br from-green-500/10 via-green-500/5 to-transparent px-8 pb-8 pt-10">
-            {/* Floating sparkles */}
             <motion.div
               className="absolute left-8 top-6"
               animate={{ rotate: -360 }}
@@ -99,8 +95,6 @@ export default function EmailVerifiedPage() {
             >
               <SparklesIcon className="h-4 w-4 text-primary/40" />
             </motion.div>
-
-            {/* Animated success icon */}
             <div className="flex justify-center">
               <motion.div
                 className="relative"
@@ -108,7 +102,6 @@ export default function EmailVerifiedPage() {
                 animate={{ scale: 1, rotate: 0 }}
                 transition={{ type: "spring", stiffness: 200, delay: 0.2 }}
               >
-                {/* Success ring animation */}
                 <motion.div
                   className="absolute inset-0 rounded-full bg-green-500/20"
                   initial={{ scale: 1, opacity: 0 }}
@@ -122,7 +115,6 @@ export default function EmailVerifiedPage() {
                     ease: "easeOut",
                   }}
                 />
-                {/* Icon container */}
                 <motion.div
                   className="relative flex h-24 w-24 items-center justify-center rounded-full bg-gradient-to-br from-green-500 to-green-600 shadow-lg shadow-green-500/25"
                   animate={{
@@ -149,7 +141,6 @@ export default function EmailVerifiedPage() {
               </motion.div>
             </div>
 
-            {/* Title */}
             <motion.div
               className="mt-6 text-center"
               initial={{ opacity: 0, y: 10 }}
@@ -163,9 +154,7 @@ export default function EmailVerifiedPage() {
             </motion.div>
           </div>
 
-          {/* Content */}
           <div className="space-y-6 px-8 pb-8 pt-6">
-            {/* Success message */}
             <motion.div
               className="rounded-xl bg-green-500/10 border border-green-500/20 p-4 text-center"
               initial={{ opacity: 0, y: 10 }}
@@ -177,7 +166,6 @@ export default function EmailVerifiedPage() {
               </p>
             </motion.div>
 
-            {/* CTA Button */}
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
@@ -191,7 +179,6 @@ export default function EmailVerifiedPage() {
               </Button>
             </motion.div>
 
-            {/* Quick links */}
             <motion.div
               className="flex justify-center gap-4 text-sm"
               initial={{ opacity: 0 }}
@@ -209,7 +196,6 @@ export default function EmailVerifiedPage() {
           </div>
         </div>
 
-        {/* Footer note */}
         <motion.p
           className="mt-6 text-center text-xs text-muted-foreground"
           initial={{ opacity: 0 }}

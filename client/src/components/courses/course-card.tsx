@@ -4,8 +4,6 @@ import { BookOpenIcon, StarIcon, UsersIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
-import type { Decimal } from "@prisma/client/runtime/library";
-
 interface CourseCardProps {
   course: {
     id: string;
@@ -13,16 +11,16 @@ interface CourseCardProps {
     slug: string;
     description: string;
     thumbnail: string | null;
-    price: number | string | Decimal;
+    price: number | string;
     difficulty: string;
-    instructor: {
+    instructor?: {
       name: string;
       image: string | null;
     };
-    category: {
+    category?: {
       name: string;
     } | null;
-    _count: {
+    _count?: {
       lessons: number;
       enrollments: number;
     };
@@ -41,7 +39,6 @@ export function CourseCard({ course }: CourseCardProps) {
   return (
     <Link href={`/courses/${course.slug}`} className="group">
       <div className="flex h-full flex-col overflow-hidden rounded-2xl border bg-card transition-all duration-300 hover:border-primary/50 hover:shadow-xl">
-        {/* Thumbnail */}
         <div className="relative aspect-video overflow-hidden">
           {course.thumbnail ? (
             <Image
@@ -56,10 +53,8 @@ export function CourseCard({ course }: CourseCardProps) {
             </div>
           )}
 
-          {/* Gradient Overlay */}
           <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
 
-          {/* Difficulty Badge */}
           <div className="absolute left-3 top-3">
             <Badge
               variant="outline"
@@ -69,7 +64,6 @@ export function CourseCard({ course }: CourseCardProps) {
             </Badge>
           </div>
 
-          {/* Price Badge */}
           <div className="absolute right-3 top-3">
             <Badge
               className={
@@ -82,7 +76,6 @@ export function CourseCard({ course }: CourseCardProps) {
             </Badge>
           </div>
 
-          {/* Category on Hover */}
           {course.category && (
             <div className="absolute bottom-3 left-3 translate-y-2 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
               <Badge variant="secondary" className="bg-white/90 text-foreground">
@@ -92,49 +85,46 @@ export function CourseCard({ course }: CourseCardProps) {
           )}
         </div>
 
-        {/* Content */}
         <div className="flex flex-1 flex-col p-5">
-          {/* Title */}
           <h3 className="mb-2 line-clamp-2 text-lg font-semibold leading-tight transition-colors group-hover:text-primary">
             {course.title}
           </h3>
 
-          {/* Description */}
           <p className="mb-4 line-clamp-2 text-sm text-muted-foreground">
             {course.description}
           </p>
 
-          {/* Instructor */}
-          <div className="mb-4 flex items-center gap-3">
-            <div className="relative size-8 overflow-hidden rounded-full bg-muted">
-              {course.instructor.image ? (
-                <Image
-                  src={course.instructor.image}
-                  alt={course.instructor.name}
-                  fill
-                  className="object-cover"
-                />
-              ) : (
-                <div className="flex h-full items-center justify-center bg-gradient-to-br from-primary to-accent text-xs font-bold text-white">
-                  {course.instructor.name.charAt(0).toUpperCase()}
-                </div>
-              )}
+          {course.instructor && (
+            <div className="mb-4 flex items-center gap-3">
+              <div className="relative size-8 overflow-hidden rounded-full bg-muted">
+                {course.instructor.image ? (
+                  <Image
+                    src={course.instructor.image}
+                    alt={course.instructor.name}
+                    fill
+                    className="object-cover"
+                  />
+                ) : (
+                  <div className="flex h-full items-center justify-center bg-gradient-to-br from-primary to-accent text-xs font-bold text-white">
+                    {course.instructor.name.charAt(0).toUpperCase()}
+                  </div>
+                )}
+              </div>
+              <span className="text-sm font-medium text-muted-foreground">
+                {course.instructor.name}
+              </span>
             </div>
-            <span className="text-sm font-medium text-muted-foreground">
-              {course.instructor.name}
-            </span>
-          </div>
+          )}
 
-          {/* Stats */}
           <div className="mt-auto flex items-center justify-between border-t pt-4 text-sm text-muted-foreground">
             <div className="flex items-center gap-4">
               <span className="flex items-center gap-1">
                 <BookOpenIcon className="size-4" />
-                {course._count.lessons} lessons
+                {course._count?.lessons ?? 0} lessons
               </span>
               <span className="flex items-center gap-1">
                 <UsersIcon className="size-4" />
-                {course._count.enrollments.toLocaleString()}
+                {(course._count?.enrollments ?? 0).toLocaleString()}
               </span>
             </div>
             <div className="flex items-center gap-1 text-yellow-500">

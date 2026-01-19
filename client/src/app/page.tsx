@@ -1,5 +1,4 @@
-import { getCategories } from "@/actions/categories";
-import { getPublishedCourses } from "@/actions/courses";
+import { categoriesServerApi, coursesServerApi } from "@/lib/server-api";
 import {
   AnimatedCounter,
   AnimatedGradientText,
@@ -30,21 +29,17 @@ import Link from "next/link";
 
 export default async function Home() {
   const session = await getServerSession();
-  const categories = await getCategories();
-  const { courses: featuredCourses } = await getPublishedCourses({ limit: 4 });
+  const { data: categories } = await categoriesServerApi.getAll();
+  const { data: featuredCourses } = await coursesServerApi.getAll({ limit: 4 });
 
   return (
     <main className="min-h-screen overflow-hidden">
-      {/* Hero Section */}
       <section className="relative overflow-hidden bg-gradient-to-br from-primary/10 via-background to-accent/10">
-        {/* Animated Background Elements */}
         <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9ImN1cnJlbnRDb2xvciIgZmlsbC1vcGFjaXR5PSIwLjAzIj48Y2lyY2xlIGN4PSIzMCIgY3k9IjMwIiByPSIyIi8+PC9nPjwvZz48L3N2Zz4=')] opacity-50" />
 
-        {/* Morphing Blobs */}
         <MorphingBlob className="left-10 top-20 h-72 w-72 bg-primary/20" />
         <MorphingBlob className="bottom-20 right-10 h-96 w-96 bg-accent/20" />
 
-        {/* Floating Sparkles */}
         <FloatingElement className="absolute left-[15%] top-[20%]" duration={4} distance={15}>
           <div className="size-3 rounded-full bg-primary/40 blur-sm" />
         </FloatingElement>
@@ -106,7 +101,6 @@ export default async function Home() {
                 </div>
               </FadeIn>
 
-              {/* Trust Indicators */}
               <FadeIn delay={0.8}>
                 <div className="mt-12 flex flex-wrap items-center justify-center gap-8 lg:justify-start">
                   <div className="flex items-center gap-2">
@@ -144,7 +138,6 @@ export default async function Home() {
               </FadeIn>
             </div>
 
-            {/* Hero Image/Illustration */}
             <SlideIn direction="right" delay={0.3} className="relative hidden lg:block">
               <FloatingElement duration={6} distance={8}>
                 <div className="relative mx-auto aspect-square max-w-md">
@@ -177,7 +170,6 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* Stats Section */}
       <section className="border-y bg-card">
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
           <StaggerContainer className="grid grid-cols-2 gap-8 md:grid-cols-4" staggerDelay={0.15}>
@@ -204,7 +196,6 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* Categories Section */}
       {categories.length > 0 && (
         <section className="py-16 sm:py-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -255,7 +246,6 @@ export default async function Home() {
         </section>
       )}
 
-      {/* Featured Courses Section */}
       {featuredCourses.length > 0 && (
         <section className="bg-muted/50 py-16 sm:py-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -300,7 +290,6 @@ export default async function Home() {
         </section>
       )}
 
-      {/* Features Section */}
       <section className="py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <FadeInWhenVisible className="text-center">
@@ -374,13 +363,10 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* CTA Section */}
       <section className="relative overflow-hidden bg-gradient-to-br from-primary/5 via-primary/10 to-accent/5 py-16 sm:py-24">
-        {/* Decorative Elements */}
         <div className="absolute -left-20 top-0 h-72 w-72 rounded-full bg-primary/10 blur-3xl" />
         <div className="absolute -right-20 bottom-0 h-72 w-72 rounded-full bg-accent/10 blur-3xl" />
 
-        {/* Subtle Pattern */}
         <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9ImN1cnJlbnRDb2xvciIgZmlsbC1vcGFjaXR5PSIwLjAzIj48Y2lyY2xlIGN4PSIzMCIgY3k9IjMwIiByPSIyIi8+PC9nPjwvZz48L3N2Zz4=')] opacity-50" />
 
         <FadeInWhenVisible className="relative mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
@@ -423,7 +409,6 @@ export default async function Home() {
         </FadeInWhenVisible>
       </section>
 
-      {/* Footer */}
       <footer className="border-t bg-card">
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
           <div className="flex flex-col items-center justify-between gap-6 sm:flex-row">

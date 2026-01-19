@@ -12,7 +12,6 @@ export async function Navbar() {
   return (
     <header className="sticky top-0 z-50 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
-        {/* Logo */}
         <Link
           href="/"
           className="flex items-center gap-2 font-bold text-xl transition-colors hover:text-primary"
@@ -23,7 +22,6 @@ export async function Navbar() {
           <span className="hidden sm:inline">BT Learn</span>
         </Link>
 
-        {/* Navigation */}
         <nav className="hidden items-center gap-1 md:flex">
           <Button variant="ghost" asChild>
             <Link href="/courses" className="gap-2">
@@ -47,8 +45,6 @@ export async function Navbar() {
             </>
           )}
         </nav>
-
-        {/* Right Side */}
         <div className="flex items-center gap-2">
           <ModeToggle />
           {user ? (
@@ -65,8 +61,6 @@ export async function Navbar() {
           )}
         </div>
       </div>
-
-      {/* Mobile Navigation */}
       {user && (
         <div className="flex items-center justify-center gap-1 border-t px-4 py-2 md:hidden">
           <Button variant="ghost" size="sm" asChild>

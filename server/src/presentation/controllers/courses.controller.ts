@@ -200,4 +200,64 @@ export class CoursesController {
       next(error);
     }
   };
+
+  publishCourse = async (req: AuthRequest, res: Response, next: NextFunction): Promise<void> => {
+    try {
+      if (!req.user) {
+        throw new UnauthorizedError('Authentication required');
+      }
+
+      const { id } = req.params;
+
+      const course = await this.courseRepository.findById(id);
+      if (!course) {
+        throw new NotFoundError('Course not found');
+      }
+
+      // Check if user is the instructor or admin
+      if (course.instructorId !== req.user.userId && req.user.role !== 'ADMIN') {
+        throw new ForbiddenError('You do not have permission to publish this course');
+      }
+
+      const updatedCourse = await this.courseRepository.update(id, { status: 'PUBLISHED' });
+
+      res.json({
+        success: true,
+        message: 'Course published successfully',
+        data: { course: updatedCourse },
+      });
+    } catch (error) {
+      next(error);
+    }
+  };
+
+  archiveCourse = async (req: AuthRequest, res: Response, next: NextFunction): Promise<void> => {
+    try {
+      if (!req.user) {
+        throw new UnauthorizedError('Authentication required');
+      }
+
+      const { id } = req.params;
+
+      const course = await this.courseRepository.findById(id);
+      if (!course) {
+        throw new NotFoundError('Course not found');
+      }
+
+      // Check if user is the instructor or admin
+      if (course.instructorId !== req.user.userId && req.user.role !== 'ADMIN') {
+        throw new ForbiddenError('You do not have permission to archive this course');
+      }
+
+      const updatedCourse = await this.courseRepository.update(id, { status: 'ARCHIVED' });
+
+      res.json({
+        success: true,
+        message: 'Course archived successfully',
+        data: { course: updatedCourse },
+      });
+    } catch (error) {
+      next(error);
+    }
+  };
 }

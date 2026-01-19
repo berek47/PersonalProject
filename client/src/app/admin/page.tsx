@@ -1,4 +1,4 @@
-import { getAdminStats } from "@/actions/admin";
+import { adminApi } from "@/lib/server-api";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -14,7 +14,7 @@ import {
 import Link from "next/link";
 
 export default async function AdminDashboard() {
-  const stats = await getAdminStats();
+  const stats = await adminApi.getStats();
 
   const statCards = [
     {
@@ -58,7 +58,6 @@ export default async function AdminDashboard() {
         <p className="text-muted-foreground">Overview of your platform</p>
       </div>
 
-      {/* Pending Applications Alert */}
       {stats.pendingApplications > 0 && (
         <Card className="border-orange-200 bg-orange-50">
           <CardContent className="flex items-center gap-4 py-4">
@@ -83,7 +82,6 @@ export default async function AdminDashboard() {
         </Card>
       )}
 
-      {/* Stats Grid */}
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {statCards.map((stat) => (
           <Card key={stat.title}>
@@ -103,9 +101,7 @@ export default async function AdminDashboard() {
         ))}
       </div>
 
-      {/* Recent Activity */}
       <div className="grid gap-6 lg:grid-cols-2">
-        {/* Recent Users */}
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
@@ -142,7 +138,6 @@ export default async function AdminDashboard() {
           </CardContent>
         </Card>
 
-        {/* Recent Enrollments */}
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">

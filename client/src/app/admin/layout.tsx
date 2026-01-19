@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 import { getServerSession } from "@/lib/get-session";
-import { prisma } from "@/lib/prisma";
+import { usersServerApi } from "@/lib/server-api";
 import Link from "next/link";
 import {
   LayoutDashboardIcon,
@@ -32,10 +32,13 @@ export default async function AdminLayout({
     redirect("/sign-in");
   }
 
-  const user = await prisma.user.findUnique({
-    where: { id: session.user.id },
-    select: { role: true, name: true },
-  });
+  let user: { name: string; role: string } | null = null;
+  try {
+    const response = await usersServerApi.getMe();
+    user = response.data.user;
+  } catch {
+    redirect("/sign-in");
+  }
 
   if (user?.role !== "ADMIN") {
     redirect("/");
@@ -43,10 +46,8 @@ export default async function AdminLayout({
 
   return (
     <div className="flex min-h-screen">
-      {/* Sidebar */}
       <aside className="fixed left-0 top-0 z-40 h-screen w-64 border-r bg-card">
         <div className="flex h-full flex-col">
-          {/* Logo */}
           <div className="flex h-16 items-center gap-2 border-b px-6">
             <div className="flex size-8 items-center justify-center rounded-lg bg-primary">
               <ShieldIcon className="size-5 text-primary-foreground" />
@@ -54,7 +55,6 @@ export default async function AdminLayout({
             <span className="font-bold">Admin Panel</span>
           </div>
 
-          {/* Navigation */}
           <nav className="flex-1 space-y-1 p-4">
             {navItems.map((item) => (
               <Link
@@ -68,7 +68,6 @@ export default async function AdminLayout({
             ))}
           </nav>
 
-          {/* Back to site */}
           <div className="border-t p-4">
             <Button variant="ghost" className="w-full justify-start" asChild>
               <Link href="/">
@@ -80,7 +79,6 @@ export default async function AdminLayout({
         </div>
       </aside>
 
-      {/* Main content */}
       <main className="ml-64 flex-1">
         <div className="border-b bg-card px-8 py-4">
           <p className="text-sm text-muted-foreground">

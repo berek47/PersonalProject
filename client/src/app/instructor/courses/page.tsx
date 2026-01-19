@@ -1,4 +1,4 @@
-import { getInstructorCourses } from "@/actions/instructor";
+import { instructorApi } from "@/lib/server-api";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -13,7 +13,7 @@ import {
 import Link from "next/link";
 
 export default async function InstructorCoursesPage() {
-  const courses = await getInstructorCourses();
+  const { data: courses } = await instructorApi.getCourses();
 
   const getStatusBadge = (status: string) => {
     switch (status) {
@@ -62,7 +62,6 @@ export default async function InstructorCoursesPage() {
           {courses.map((course) => (
             <Card key={course.id}>
               <CardContent className="flex items-center gap-6 p-6">
-                {/* Thumbnail */}
                 <div className="hidden size-32 flex-shrink-0 overflow-hidden rounded-lg bg-muted sm:block">
                   {course.thumbnail ? (
                     <img
@@ -77,7 +76,6 @@ export default async function InstructorCoursesPage() {
                   )}
                 </div>
 
-                {/* Details */}
                 <div className="flex-1 space-y-2">
                   <div className="flex items-start justify-between">
                     <div>
@@ -112,7 +110,6 @@ export default async function InstructorCoursesPage() {
                   </div>
                 </div>
 
-                {/* Actions */}
                 <div className="flex flex-col gap-2">
                   <Button variant="outline" size="sm" asChild>
                     <Link href={`/instructor/courses/${course.id}`}>

@@ -33,7 +33,6 @@ export default function CheckEmailPage() {
 
   return (
     <div className="relative flex min-h-[80vh] items-center justify-center overflow-hidden px-4">
-      {/* Animated background elements */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <motion.div
           className="absolute -left-20 -top-20 h-72 w-72 rounded-full bg-primary/20 blur-3xl"
@@ -62,8 +61,6 @@ export default function CheckEmailPage() {
           }}
         />
       </div>
-
-      {/* Main content */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -71,9 +68,7 @@ export default function CheckEmailPage() {
         className="relative z-10 w-full max-w-md"
       >
         <div className="overflow-hidden rounded-2xl border bg-card/80 backdrop-blur-xl shadow-2xl">
-          {/* Header with gradient */}
           <div className="relative bg-gradient-to-br from-primary/10 via-primary/5 to-transparent px-8 pb-8 pt-10">
-            {/* Floating sparkles */}
             <motion.div
               className="absolute right-8 top-6"
               animate={{ rotate: 360 }}
@@ -82,7 +77,6 @@ export default function CheckEmailPage() {
               <SparklesIcon className="h-5 w-5 text-primary/40" />
             </motion.div>
 
-            {/* Animated mail icon */}
             <div className="flex justify-center">
               <motion.div
                 className="relative"
@@ -90,7 +84,7 @@ export default function CheckEmailPage() {
                 animate={{ scale: 1 }}
                 transition={{ type: "spring", stiffness: 200, delay: 0.2 }}
               >
-                {/* Pulse ring */}
+
                 <motion.div
                   className="absolute inset-0 rounded-full bg-primary/20"
                   animate={{
@@ -103,7 +97,7 @@ export default function CheckEmailPage() {
                     ease: "easeInOut",
                   }}
                 />
-                {/* Icon container */}
+
                 <motion.div
                   className="relative flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-primary to-primary/80 shadow-lg shadow-primary/25"
                   animate={{
@@ -120,7 +114,7 @@ export default function CheckEmailPage() {
               </motion.div>
             </div>
 
-            {/* Title */}
+
             <motion.div
               className="mt-6 text-center"
               initial={{ opacity: 0, y: 10 }}
@@ -144,9 +138,9 @@ export default function CheckEmailPage() {
             </motion.div>
           </div>
 
-          {/* Content */}
+
           <div className="space-y-6 px-8 pb-8 pt-6">
-            {/* Instructions */}
+
             <motion.div
               className="rounded-xl bg-muted/50 p-4 text-sm"
               initial={{ opacity: 0, y: 10 }}
@@ -179,7 +173,6 @@ export default function CheckEmailPage() {
               </div>
             </motion.div>
 
-            {/* Actions */}
             <motion.div
               className="space-y-3"
               initial={{ opacity: 0, y: 10 }}
@@ -207,7 +200,6 @@ export default function CheckEmailPage() {
           </div>
         </div>
 
-        {/* Footer note */}
         <motion.p
           className="mt-6 text-center text-xs text-muted-foreground"
           initial={{ opacity: 0 }}

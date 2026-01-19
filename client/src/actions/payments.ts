@@ -6,9 +6,7 @@ import prisma from "@/lib/prisma";
 import { stripe, formatAmountForStripe } from "@/lib/stripe";
 import { headers } from "next/headers";
 
-/**
- * Create a Stripe checkout session for course purchase
- */
+// Create a Stripe checkout session for course purchase
 export async function createCheckoutSession(courseId: string) {
   const user = await requireAuth();
   const headersList = await headers();
@@ -78,9 +76,7 @@ export async function createCheckoutSession(courseId: string) {
   return { url: session.url };
 }
 
-/**
- * Verify checkout session and create enrollment
- */
+// Verify checkout session and create enrollment
 export async function verifyCheckoutSession(sessionId: string) {
   const user = await requireAuth();
 

@@ -2,8 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { createCourse } from "@/actions/instructor";
-import { getCategories } from "@/actions/categories";
+import { instructorApi, categoriesApi } from "@/lib/api-client";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -42,8 +41,8 @@ export default function NewCoursePage() {
   useEffect(() => {
     async function fetchCategories() {
       try {
-        const cats = await getCategories();
-        setCategories(cats);
+        const result = await categoriesApi.getAll();
+        setCategories(result.data);
       } catch (error) {
         console.error("Failed to fetch categories");
       }
@@ -51,7 +50,6 @@ export default function NewCoursePage() {
     fetchCategories();
   }, []);
 
-  // Auto-generate slug from title
   useEffect(() => {
     const slug = formData.title
       .toLowerCase()
@@ -65,18 +63,17 @@ export default function NewCoursePage() {
     setLoading(true);
 
     try {
-      const course = await createCourse({
+      const result = await instructorApi.createCourse({
         title: formData.title,
-        slug: formData.slug,
         description: formData.description,
         price: parseFloat(formData.price) || 0,
-        difficulty: formData.difficulty,
+        difficulty: formData.difficulty as "BEGINNER" | "INTERMEDIATE" | "ADVANCED",
         categoryId: formData.categoryId || undefined,
         thumbnail: formData.thumbnail || undefined,
       });
 
       toast.success("Course created successfully!");
-      router.push(`/instructor/courses/${course.id}`);
+      router.push(`/instructor/courses/${result.data.course.id}`);
     } catch (error: any) {
       toast.error(error.message || "Failed to create course");
     } finally {

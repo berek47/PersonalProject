@@ -54,7 +54,6 @@ export default function AdminSettingsPage() {
       </div>
 
       <div className="grid gap-6">
-        {/* General Settings */}
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
@@ -95,7 +94,6 @@ export default function AdminSettingsPage() {
           </CardContent>
         </Card>
 
-        {/* Feature Toggles */}
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
@@ -158,7 +156,6 @@ export default function AdminSettingsPage() {
           </CardContent>
         </Card>
 
-        {/* Notification Settings */}
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
@@ -211,7 +208,6 @@ export default function AdminSettingsPage() {
           </CardContent>
         </Card>
 
-        {/* Save Button */}
         <div className="flex justify-end">
           <Button onClick={handleSave} disabled={saving}>
             <SaveIcon className="mr-2 size-4" />

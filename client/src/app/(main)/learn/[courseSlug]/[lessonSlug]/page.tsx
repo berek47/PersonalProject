@@ -1,6 +1,4 @@
-import { getCourseBySlug } from "@/actions/courses";
-import { getEnrollmentWithProgress } from "@/actions/enrollments";
-import { getLessonBySlug } from "@/actions/lessons";
+import { coursesServerApi, enrollmentsServerApi, lessonsServerApi } from "@/lib/server-api";
 import { requireAuth } from "@/lib/auth-helpers";
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 import type { Metadata } from "next";
@@ -23,21 +21,27 @@ export default async function LessonPage({ params }: LessonPageProps) {
 
   let course;
   try {
-    course = await getCourseBySlug(courseSlug);
+    const result = await coursesServerApi.getBySlug(courseSlug);
+    course = result.data.course;
   } catch {
     notFound();
   }
 
   let enrollment;
   try {
-    enrollment = await getEnrollmentWithProgress(course.id);
+    const result = await enrollmentsServerApi.getByUserAndCourse(courseSlug);
+    if (!result.data) {
+      redirect(`/courses/${courseSlug}`);
+    }
+    enrollment = result.data;
   } catch {
     redirect(`/courses/${courseSlug}`);
   }
 
   let lesson;
   try {
-    lesson = await getLessonBySlug(lessonSlug);
+    const result = await lessonsServerApi.getBySlug(course.id, lessonSlug);
+    lesson = result.data.lesson;
   } catch {
     notFound();
   }
@@ -73,7 +77,6 @@ export default async function LessonPage({ params }: LessonPageProps) {
   return (
     <div className="p-6">
       <div className="mx-auto max-w-4xl">
-        {/* Lesson Header */}
         <div className="mb-6">
           <p className="text-muted-foreground mb-1 text-sm">
             Lesson {currentIndex + 1} of {publishedLessons.length}
@@ -85,8 +88,6 @@ export default async function LessonPage({ params }: LessonPageProps) {
             </p>
           )}
         </div>
-
-        {/* Video Player */}
         {embedUrl && (
           <div className="mb-6 aspect-video overflow-hidden rounded-lg bg-black">
             <iframe
@@ -98,8 +99,6 @@ export default async function LessonPage({ params }: LessonPageProps) {
             />
           </div>
         )}
-
-        {/* Lesson Content */}
         {lesson.content && (
           <div className="prose prose-neutral dark:prose-invert mb-8 max-w-none">
             <div
@@ -110,11 +109,9 @@ export default async function LessonPage({ params }: LessonPageProps) {
           </div>
         )}
 
-        {/* Mark Complete & Navigation */}
         <div className="flex flex-col gap-4 border-t pt-6 sm:flex-row sm:items-center sm:justify-between">
           <MarkCompleteButton
             lessonId={lesson.id}
-            courseId={course.id}
             isCompleted={isCompleted}
             nextLessonSlug={nextLesson?.slug}
             courseSlug={courseSlug}

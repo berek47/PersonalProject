@@ -62,31 +62,15 @@ const values = [
 
 const team = [
   {
-    name: "Sarah Johnson",
-    role: "CEO & Founder",
-    image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&h=400&fit=crop",
-  },
-  {
-    name: "Michael Chen",
-    role: "CTO",
-    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop",
-  },
-  {
-    name: "Emily Rodriguez",
-    role: "Head of Content",
-    image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&h=400&fit=crop",
-  },
-  {
-    name: "David Kim",
-    role: "Head of Engineering",
-    image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&h=400&fit=crop",
+    name: "Bereket Tadesse",
+    role: "Founder & CEO",
+    image: "/images/bereket.jpg",
   },
 ];
 
 export default function AboutPage() {
   return (
     <main>
-      {/* Hero Section */}
       <section className="relative overflow-hidden bg-gradient-to-b from-primary/5 to-background py-20">
         <div className="mx-auto max-w-7xl px-4">
           <div className="mx-auto max-w-3xl text-center">
@@ -103,7 +87,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Stats Section */}
       <section className="border-y bg-muted/30 py-12">
         <div className="mx-auto max-w-7xl px-4">
           <div className="grid grid-cols-2 gap-8 md:grid-cols-4">
@@ -118,8 +101,6 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
-
-      {/* Our Story */}
       <section className="py-20">
         <div className="mx-auto max-w-7xl px-4">
           <div className="grid items-center gap-12 lg:grid-cols-2">
@@ -159,7 +140,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Our Values */}
       <section className="bg-muted/30 py-20">
         <div className="mx-auto max-w-7xl px-4">
           <div className="mb-12 text-center">
@@ -188,7 +168,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Team Section */}
       <section className="py-20">
         <div className="mx-auto max-w-7xl px-4">
           <div className="mb-12 text-center">
@@ -197,16 +176,22 @@ export default function AboutPage() {
               The passionate people behind BT Learn
             </p>
           </div>
-          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="flex justify-center gap-8">
             {team.map((member) => (
               <div key={member.name} className="text-center">
-                <div className="relative mx-auto mb-4 size-32 overflow-hidden rounded-full">
-                  <Image
-                    src={member.image}
-                    alt={member.name}
-                    fill
-                    className="object-cover"
-                  />
+                <div className="relative mx-auto mb-4 flex size-32 items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-primary to-primary/70">
+                  {member.image ? (
+                    <Image
+                      src={member.image}
+                      alt={member.name}
+                      fill
+                      className="object-cover"
+                    />
+                  ) : (
+                    <span className="text-4xl font-bold text-white">
+                      {member.name.split(" ").map(n => n[0]).join("")}
+                    </span>
+                  )}
                 </div>
                 <h3 className="font-semibold">{member.name}</h3>
                 <p className="text-sm text-muted-foreground">{member.role}</p>
@@ -216,9 +201,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* CTA Section */}
       <section className="relative overflow-hidden bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 py-20">
-        {/* Gradient Orbs */}
         <div className="absolute -left-32 -top-32 h-96 w-96 rounded-full bg-primary/30 blur-3xl" />
         <div className="absolute -bottom-32 -right-32 h-96 w-96 rounded-full bg-emerald-500/20 blur-3xl" />
 

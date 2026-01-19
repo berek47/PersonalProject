@@ -1,4 +1,3 @@
-// User role is now a string in the database
 export type UserRole = 'ADMIN' | 'INSTRUCTOR' | 'STUDENT';
 
 export interface User {
@@ -17,7 +16,7 @@ export interface User {
 
 export interface CreateUserDTO {
   email: string;
-  password: string; // Password will be stored in Account table
+  password: string;
   name: string;
   role?: UserRole;
   image?: string;
@@ -31,7 +30,6 @@ export interface UpdateUserDTO {
 
 export interface UserWithoutPassword extends User {}
 
-// Account model for credential authentication
 export interface Account {
   id: string;
   accountId: string;

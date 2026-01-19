@@ -1,5 +1,4 @@
-import { getCategories } from "@/actions/categories";
-import { getPublishedCourses } from "@/actions/courses";
+import { categoriesServerApi, coursesServerApi } from "@/lib/server-api";
 import { CourseCard } from "@/components/courses/course-card";
 import { CourseFilters } from "@/components/courses/course-filters";
 import { Button } from "@/components/ui/button";
@@ -30,16 +29,21 @@ export const metadata: Metadata = {
 
 export default async function CoursesPage({ searchParams }: CoursesPageProps) {
   const params = await searchParams;
-  const categories = await getCategories();
+  const { data: categories } = await categoriesServerApi.getAll();
 
-  const { courses, nextCursor, prevCursor, hasMore, hasPrevious } =
-    await getPublishedCourses({
-      search: params.search,
-      categoryId: params.categoryId,
-      difficulty: params.difficulty,
-      cursor: params.cursor,
-      limit: 12,
-    });
+  const coursesResult = await coursesServerApi.getAll({
+    search: params.search,
+    categoryId: params.categoryId,
+    difficulty: params.difficulty,
+    cursor: params.cursor,
+    limit: 12,
+  });
+
+  const courses = coursesResult.data;
+  const nextCursor = coursesResult.nextCursor;
+  const prevCursor = coursesResult.prevCursor;
+  const hasMore = coursesResult.hasMore;
+  const hasPrevious = coursesResult.hasPrevious;
 
   function buildPaginationUrl(cursor: string | null) {
     const urlParams = new URLSearchParams();
@@ -54,7 +58,6 @@ export default async function CoursesPage({ searchParams }: CoursesPageProps) {
 
   return (
     <main className="min-h-screen">
-      {/* Hero Section */}
       <section className="relative overflow-hidden bg-gradient-to-br from-primary/5 via-background to-accent/5 py-16">
         <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9ImN1cnJlbnRDb2xvciIgZmlsbC1vcGFjaXR5PSIwLjAyIj48Y2lyY2xlIGN4PSIzMCIgY3k9IjMwIiByPSIyIi8+PC9nPjwvZz48L3N2Zz4=')] opacity-50" />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -77,9 +80,7 @@ export default async function CoursesPage({ searchParams }: CoursesPageProps) {
         </div>
       </section>
 
-      {/* Filters and Content */}
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        {/* Filters */}
         <div className="mb-8 rounded-2xl border bg-card p-6 shadow-sm">
           <div className="mb-4 flex items-center gap-2 text-sm font-medium text-muted-foreground">
             <FilterIcon className="size-4" />
@@ -95,7 +96,6 @@ export default async function CoursesPage({ searchParams }: CoursesPageProps) {
           />
         </div>
 
-        {/* Active Filters Summary */}
         {hasActiveFilters && (
           <div className="mb-6 flex flex-wrap items-center gap-2">
             <span className="text-sm text-muted-foreground">Active filters:</span>
@@ -118,7 +118,6 @@ export default async function CoursesPage({ searchParams }: CoursesPageProps) {
           </div>
         )}
 
-        {/* Results */}
         {courses.length === 0 ? (
           <div className="py-24 text-center">
             <div className="mx-auto mb-6 flex size-24 items-center justify-center rounded-full bg-muted">
@@ -134,21 +133,17 @@ export default async function CoursesPage({ searchParams }: CoursesPageProps) {
           </div>
         ) : (
           <>
-            {/* Results Header */}
             <div className="mb-6 flex items-center justify-between">
               <p className="text-muted-foreground">
                 Showing <span className="font-medium text-foreground">{courses.length}</span> courses
               </p>
             </div>
-
-            {/* Course Grid */}
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {courses.map((course) => (
                 <CourseCard key={course.id} course={course} />
               ))}
             </div>
 
-            {/* Pagination */}
             {(hasPrevious || hasMore) && (
               <div className="mt-12 flex items-center justify-center gap-4">
                 <Button

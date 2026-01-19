@@ -26,7 +26,7 @@ async function request<T>(endpoint: string, options: RequestOptions = {}): Promi
       "Content-Type": "application/json",
       ...headers,
     },
-    credentials: "include", // Include cookies for auth
+    credentials: "include",
   };
 
   if (body) {
@@ -140,7 +140,7 @@ export const lessonsApi = {
     request<{ message: string }>(`/lessons/${id}`, { method: "DELETE" }),
 
   markComplete: (id: string) =>
-    request<{ message: string }>(`/lessons/${id}/complete`, { method: "POST" }),
+    request<{ success: boolean; data: { progressPercent: number; courseCompleted: boolean; enrollmentId: string } }>(`/lessons/${id}/complete`, { method: "POST" }),
 };
 
 // Enrollments API
@@ -159,8 +159,8 @@ export const enrollmentsApi = {
   getCertificate: (id: string) =>
     request<{ data: Certificate }>(`/enrollments/${id}/certificate`),
 
-  enroll: (courseSlug: string) =>
-    request<{ data: Enrollment }>(`/enrollments/enroll/${courseSlug}`, { method: "POST" }),
+  enroll: (courseId: string) =>
+    request<{ success: boolean; data: { enrollment: Enrollment } }>("/enrollments", { method: "POST", body: { courseId } }),
 
   unenroll: (courseSlug: string) =>
     request<{ message: string }>(`/enrollments/unenroll/${courseSlug}`, { method: "DELETE" }),
@@ -171,27 +171,162 @@ export const enrollmentsApi = {
 
 // Reviews API
 export const reviewsApi = {
-  getByCourse: (courseSlug: string, params?: { cursor?: string; limit?: number }) => {
+  getByCourse: (courseId: string, params?: { cursor?: string; limit?: number }) => {
     const searchParams = new URLSearchParams();
     if (params?.cursor) searchParams.set("cursor", params.cursor);
     if (params?.limit) searchParams.set("limit", String(params.limit));
     const query = searchParams.toString();
     return request<PaginatedResponse<ReviewWithUser> & { averageRating: number; total: number }>(
-      `/reviews/course/${courseSlug}${query ? `?${query}` : ""}`
+      `/reviews/course/${courseId}${query ? `?${query}` : ""}`
     );
   },
 
-  getMyReview: (courseSlug: string) =>
-    request<{ data: Review | null }>(`/reviews/my-review/${courseSlug}`),
+  getMyReview: (courseId: string) =>
+    request<{ data: Review | null }>(`/reviews/my-review/${courseId}`),
 
-  create: (courseSlug: string, data: { rating: number; comment?: string }) =>
-    request<{ data: Review }>(`/reviews/course/${courseSlug}`, { method: "POST", body: data }),
+  create: (courseId: string, data: { rating: number; comment?: string }) =>
+    request<{ success: boolean; data: { review: Review } }>(`/reviews/course/${courseId}`, { method: "POST", body: data }),
 
   update: (id: string, data: { rating?: number; comment?: string }) =>
-    request<{ data: Review }>(`/reviews/${id}`, { method: "PATCH", body: data }),
+    request<{ success: boolean; data: { review: Review } }>(`/reviews/${id}`, { method: "PUT", body: data }),
 
   delete: (id: string) =>
-    request<{ message: string }>(`/reviews/${id}`, { method: "DELETE" }),
+    request<{ success: boolean }>(`/reviews/${id}`, { method: "DELETE" }),
+};
+
+// Admin API (Client-side)
+export const adminApi = {
+  // Stats
+  getStats: () => request<AdminStats>("/admin/stats"),
+
+  // Users
+  getUsers: (params?: { search?: string; role?: string; page?: number; limit?: number }) => {
+    const searchParams = new URLSearchParams();
+    if (params?.search) searchParams.set("search", params.search);
+    if (params?.role && params.role !== "ALL") searchParams.set("role", params.role);
+    if (params?.page) searchParams.set("page", String(params.page));
+    if (params?.limit) searchParams.set("limit", String(params.limit));
+    const query = searchParams.toString();
+    return request<AdminUsersResponse>(`/admin/users${query ? `?${query}` : ""}`);
+  },
+
+  updateUserRole: (userId: string, role: "STUDENT" | "INSTRUCTOR" | "ADMIN") =>
+    request<{ success: boolean }>(`/admin/users/${userId}/role`, {
+      method: "PATCH",
+      body: { role },
+    }),
+
+  banUser: (userId: string, reason: string) =>
+    request<{ success: boolean }>(`/admin/users/${userId}/ban`, {
+      method: "POST",
+      body: { reason },
+    }),
+
+  unbanUser: (userId: string) =>
+    request<{ success: boolean }>(`/admin/users/${userId}/unban`, {
+      method: "POST",
+    }),
+
+  // Courses
+  getCourses: (params?: { search?: string; status?: string; page?: number; limit?: number }) => {
+    const searchParams = new URLSearchParams();
+    if (params?.search) searchParams.set("search", params.search);
+    if (params?.status && params.status !== "ALL") searchParams.set("status", params.status);
+    if (params?.page) searchParams.set("page", String(params.page));
+    if (params?.limit) searchParams.set("limit", String(params.limit));
+    const query = searchParams.toString();
+    return request<AdminCoursesResponse>(`/admin/courses${query ? `?${query}` : ""}`);
+  },
+
+  updateCourseStatus: (courseId: string, status: "DRAFT" | "PUBLISHED" | "ARCHIVED") =>
+    request<{ success: boolean }>(`/admin/courses/${courseId}/status`, {
+      method: "PATCH",
+      body: { status },
+    }),
+
+  deleteCourse: (courseId: string) =>
+    request<{ success: boolean }>(`/admin/courses/${courseId}`, {
+      method: "DELETE",
+    }),
+
+  // Instructor Applications
+  getApplications: (params?: { status?: string; page?: number; limit?: number }) => {
+    const searchParams = new URLSearchParams();
+    if (params?.status && params.status !== "ALL") searchParams.set("status", params.status);
+    if (params?.page) searchParams.set("page", String(params.page));
+    if (params?.limit) searchParams.set("limit", String(params.limit));
+    const query = searchParams.toString();
+    return request<AdminApplicationsResponse>(`/admin/applications${query ? `?${query}` : ""}`);
+  },
+
+  approveApplication: (applicationId: string, notes?: string) =>
+    request<{ success: boolean }>(`/admin/applications/${applicationId}/approve`, {
+      method: "POST",
+      body: { notes },
+    }),
+
+  rejectApplication: (applicationId: string, notes: string) =>
+    request<{ success: boolean }>(`/admin/applications/${applicationId}/reject`, {
+      method: "POST",
+      body: { notes },
+    }),
+};
+
+// Instructor API (Client-side)
+export const instructorApi = {
+  // Application
+  submitApplication: (data: InstructorApplicationData) =>
+    request<{ success: boolean; application: InstructorApplication }>("/instructor/apply", {
+      method: "POST",
+      body: data,
+    }),
+
+  getMyApplication: () =>
+    request<{ application: InstructorApplication | null }>("/instructor/my-application"),
+
+  // Dashboard
+  getStats: () => request<InstructorStats>("/instructor/stats"),
+
+  getCourses: () => request<{ data: InstructorCourse[] }>("/instructor/courses"),
+
+  getCourseWithLessons: (courseId: string) =>
+    request<InstructorCourseWithLessons>(`/instructor/courses/${courseId}`),
+
+  // Course management
+  createCourse: (data: CreateCourseData) =>
+    request<{ success: boolean; data: { course: Course } }>("/courses", {
+      method: "POST",
+      body: data,
+    }),
+
+  updateCourse: (courseId: string, data: Partial<CreateCourseData> & { status?: string }) =>
+    request<{ success: boolean; data: { course: Course } }>(`/courses/${courseId}`, {
+      method: "PUT",
+      body: data,
+    }),
+
+  deleteCourse: (courseId: string) =>
+    request<{ success: boolean }>(`/courses/${courseId}`, {
+      method: "DELETE",
+    }),
+
+  // Lesson management
+  createLesson: (courseId: string, data: CreateLessonData) =>
+    request<{ success: boolean; data: { lesson: Lesson } }>(`/lessons/course/${courseId}`, {
+      method: "POST",
+      body: data,
+    }),
+
+  updateLesson: (lessonId: string, data: Partial<CreateLessonData> & { isPublished?: boolean }) =>
+    request<{ success: boolean; data: { lesson: Lesson } }>(`/lessons/${lessonId}`, {
+      method: "PUT",
+      body: data,
+    }),
+
+  deleteLesson: (lessonId: string) =>
+    request<{ success: boolean }>(`/lessons/${lessonId}`, {
+      method: "DELETE",
+    }),
 };
 
 // Users API (Admin)
@@ -352,6 +487,192 @@ export type PaginatedResponse<T> = {
   data: T[];
   nextCursor: string | null;
   hasMore: boolean;
+};
+
+// Admin Types
+export type AdminStats = {
+  totalUsers: number;
+  totalStudents: number;
+  totalInstructors: number;
+  totalCourses: number;
+  publishedCourses: number;
+  totalEnrollments: number;
+  totalRevenue: number;
+  pendingApplications: number;
+  recentUsers: Array<{
+    id: string;
+    name: string;
+    email: string;
+    role: string;
+    createdAt: string;
+  }>;
+  recentEnrollments: Array<{
+    id: string;
+    user: { name: string; email: string };
+    course: { title: string };
+    enrolledAt: string;
+  }>;
+};
+
+export type AdminUsersResponse = {
+  users: Array<{
+    id: string;
+    name: string;
+    email: string;
+    image: string | null;
+    role: string;
+    banned: boolean;
+    bannedAt: string | null;
+    bannedReason: string | null;
+    emailVerified: boolean;
+    createdAt: string;
+    _count: {
+      enrollments: number;
+      instructorCourses: number;
+      reviews: number;
+    };
+  }>;
+  total: number;
+  pages: number;
+  currentPage: number;
+};
+
+export type AdminCoursesResponse = {
+  courses: Array<{
+    id: string;
+    title: string;
+    slug: string;
+    description: string;
+    thumbnail: string | null;
+    price: number;
+    difficulty: string;
+    status: string;
+    createdAt: string;
+    updatedAt: string;
+    instructor: { id: string; name: string; email: string };
+    category: { id: string; name: string } | null;
+    _count: { lessons: number; enrollments: number; reviews: number };
+  }>;
+  total: number;
+  pages: number;
+  currentPage: number;
+};
+
+export type AdminApplicationsResponse = {
+  applications: Array<{
+    id: string;
+    userId: string;
+    expertise: string;
+    experience: string;
+    bio: string;
+    courseTopic: string;
+    sampleVideo: string | null;
+    linkedin: string | null;
+    website: string | null;
+    status: string;
+    reviewedAt: string | null;
+    reviewNotes: string | null;
+    createdAt: string;
+    user: {
+      id: string;
+      name: string;
+      email: string;
+      image: string | null;
+      createdAt: string;
+    };
+  }>;
+  total: number;
+  pages: number;
+  currentPage: number;
+};
+
+export type InstructorApplication = {
+  id: string;
+  userId: string;
+  expertise: string;
+  experience: string;
+  bio: string;
+  courseTopic: string;
+  sampleVideo: string | null;
+  linkedin: string | null;
+  website: string | null;
+  status: string;
+  reviewedAt: string | null;
+  reviewNotes: string | null;
+  createdAt: string;
+};
+
+export type InstructorApplicationData = {
+  expertise: string;
+  experience: string;
+  bio: string;
+  courseTopic: string;
+  sampleVideo?: string;
+  linkedin?: string;
+  website?: string;
+};
+
+export type InstructorStats = {
+  totalCourses: number;
+  publishedCourses: number;
+  totalStudents: number;
+  totalRevenue: number;
+  averageRating: number | null;
+  recentEnrollments: Array<{
+    id: string;
+    enrolledAt: string;
+    user: { id: string; name: string; email: string };
+    course: { id: string; title: string };
+  }>;
+};
+
+export type InstructorCourse = {
+  id: string;
+  title: string;
+  slug: string;
+  description: string;
+  thumbnail: string | null;
+  price: number;
+  difficulty: string;
+  status: string;
+  categoryId: string | null;
+  category: { id: string; name: string } | null;
+  createdAt: string;
+  updatedAt: string;
+  _count: {
+    lessons: number;
+    enrollments: number;
+    reviews: number;
+  };
+};
+
+export type InstructorLesson = {
+  id: string;
+  title: string;
+  slug: string;
+  content: string;
+  videoUrl: string | null;
+  duration: number;
+  order: number;
+  isPublished: boolean;
+  createdAt: string;
+  updatedAt: string;
+};
+
+export type InstructorCourseWithLessons = {
+  id: string;
+  title: string;
+  slug: string;
+  description: string;
+  thumbnail: string | null;
+  price: number;
+  difficulty: string;
+  status: string;
+  categoryId: string | null;
+  category: { id: string; name: string } | null;
+  lessons: InstructorLesson[];
+  createdAt: string;
+  updatedAt: string;
 };
 
 export { ApiError };

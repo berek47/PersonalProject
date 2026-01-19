@@ -12,16 +12,22 @@ export interface AuthRequest extends Request {
   };
 }
 
-// Better-auth uses this cookie name by default
+// Better-auth cookie name by default
 const SESSION_COOKIE_NAME = 'better-auth.session_token';
 
 export const authenticate = async (req: AuthRequest, res: Response, next: NextFunction): Promise<void> => {
   try {
     // Get session token from cookies
-    const sessionToken = req.cookies?.[SESSION_COOKIE_NAME];
+    const rawSessionToken = req.cookies?.[SESSION_COOKIE_NAME];
+
+    if (!rawSessionToken) {
+      throw new UnauthorizedError('Authentication required');
+    }
+    const decodedToken = decodeURIComponent(rawSessionToken);
+    const sessionToken = decodedToken.split('.')[0];
 
     if (!sessionToken) {
-      throw new UnauthorizedError('Authentication required');
+      throw new UnauthorizedError('Invalid session format');
     }
 
     // Look up session in database

@@ -7,7 +7,6 @@ export class LessonRepositoryImpl implements ILessonRepository {
   constructor(private prisma: PrismaClient) {}
 
   async create(data: CreateLessonDTO): Promise<Lesson> {
-    // Get the last lesson order for this course
     const lastLesson = await this.prisma.lesson.findFirst({
       where: { courseId: data.courseId },
       orderBy: { order: 'desc' },

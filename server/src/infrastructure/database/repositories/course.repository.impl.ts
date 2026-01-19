@@ -68,6 +68,9 @@ export class CourseRepositoryImpl implements ICourseRepository {
             slug: true,
           },
         },
+        lessons: {
+          orderBy: { order: 'asc' },
+        },
         _count: {
           select: {
             lessons: true,

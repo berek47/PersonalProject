@@ -6,6 +6,8 @@ import coursesRoutes from './courses.routes';
 import lessonsRoutes from './lessons.routes';
 import enrollmentsRoutes from './enrollments.routes';
 import reviewsRoutes from './reviews.routes';
+import adminRoutes from './admin.routes';
+import instructorRoutes from './instructor.routes';
 
 const router = Router();
 
@@ -16,5 +18,7 @@ router.use('/courses', coursesRoutes);
 router.use('/lessons', lessonsRoutes);
 router.use('/enrollments', enrollmentsRoutes);
 router.use('/reviews', reviewsRoutes);
+router.use('/admin', adminRoutes);
+router.use('/instructor', instructorRoutes);
 
 export default router;

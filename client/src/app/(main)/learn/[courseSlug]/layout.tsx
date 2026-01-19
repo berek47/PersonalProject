@@ -1,5 +1,4 @@
-import { getCourseBySlug } from "@/actions/courses";
-import { getEnrollmentWithProgress } from "@/actions/enrollments";
+import { coursesServerApi, enrollmentsServerApi } from "@/lib/server-api";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { requireAuth } from "@/lib/auth-helpers";
@@ -22,16 +21,20 @@ export default async function LearnLayout({
 
   let course;
   try {
-    course = await getCourseBySlug(courseSlug);
+    const result = await coursesServerApi.getBySlug(courseSlug);
+    course = result.data.course;
   } catch {
     notFound();
   }
 
   let enrollment;
   try {
-    enrollment = await getEnrollmentWithProgress(course.id);
+    const result = await enrollmentsServerApi.getByUserAndCourse(courseSlug);
+    if (!result.data) {
+      redirect(`/courses/${courseSlug}`);
+    }
+    enrollment = result.data;
   } catch {
-    // Not enrolled, redirect to course page
     redirect(`/courses/${courseSlug}`);
   }
 
@@ -48,7 +51,6 @@ export default async function LearnLayout({
 
   return (
     <div className="flex min-h-[calc(100vh-4rem)]">
-      {/* Sidebar */}
       <aside className="hidden w-80 shrink-0 overflow-y-auto border-r md:block">
         <div className="sticky top-0 bg-background p-4 border-b">
           <Button variant="ghost" size="sm" asChild className="mb-2">
@@ -102,8 +104,6 @@ export default async function LearnLayout({
           </div>
         )}
       </aside>
-
-      {/* Main Content */}
       <main className="flex-1 overflow-y-auto">{children}</main>
     </div>
   );

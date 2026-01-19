@@ -72,7 +72,6 @@ export function SignUpForm() {
     if (error) {
       setError(error.message || "Something went wrong");
     } else {
-      // Redirect to check-email page with email in query params
       router.push(`/check-email?email=${encodeURIComponent(email)}`);
     }
   }
@@ -97,7 +96,7 @@ export function SignUpForm() {
                 <FormItem>
                   <FormLabel>Name</FormLabel>
                   <FormControl>
-                    <Input placeholder="John Doe" {...field} />
+                    <Input placeholder="Your name" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { getAdminCourses, updateCourseStatus, deleteCourse } from "@/actions/admin";
+import { adminApi } from "@/lib/api-client";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -87,7 +87,7 @@ export default function AdminCoursesPage() {
   async function fetchCourses() {
     setLoading(true);
     try {
-      const result = await getAdminCourses({
+      const result = await adminApi.getCourses({
         search: search || undefined,
         status: statusFilter !== "ALL" ? statusFilter : undefined,
       });
@@ -102,7 +102,7 @@ export default function AdminCoursesPage() {
 
   async function handleStatusChange(courseId: string, newStatus: "DRAFT" | "PUBLISHED" | "ARCHIVED") {
     try {
-      await updateCourseStatus(courseId, newStatus);
+      await adminApi.updateCourseStatus(courseId, newStatus);
       toast.success(`Course status updated to ${newStatus.toLowerCase()}`);
       fetchCourses();
     } catch (error: any) {
@@ -113,7 +113,7 @@ export default function AdminCoursesPage() {
   async function handleDelete() {
     if (!courseToDelete) return;
     try {
-      await deleteCourse(courseToDelete.id);
+      await adminApi.deleteCourse(courseToDelete.id);
       toast.success("Course deleted successfully");
       setDeleteDialogOpen(false);
       setCourseToDelete(null);
@@ -169,7 +169,6 @@ export default function AdminCoursesPage() {
         </CardContent>
       </Card>
 
-      {/* Courses List */}
       {loading ? (
         <div className="flex items-center justify-center py-12">
           <div className="text-muted-foreground">Loading courses...</div>
@@ -191,7 +190,6 @@ export default function AdminCoursesPage() {
           {courses.map((course) => (
             <Card key={course.id}>
               <CardContent className="flex items-center gap-6 p-4">
-                {/* Thumbnail */}
                 <div className="hidden size-24 flex-shrink-0 overflow-hidden rounded-lg bg-muted sm:block">
                   {course.thumbnail ? (
                     <img
@@ -206,7 +204,6 @@ export default function AdminCoursesPage() {
                   )}
                 </div>
 
-                {/* Details */}
                 <div className="flex-1 min-w-0">
                   <div className="flex items-start justify-between gap-2">
                     <div>
@@ -237,7 +234,6 @@ export default function AdminCoursesPage() {
                   </div>
                 </div>
 
-                {/* Actions */}
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
                     <Button variant="ghost" size="icon">
@@ -295,7 +291,6 @@ export default function AdminCoursesPage() {
         </div>
       )}
 
-      {/* Delete Confirmation Dialog */}
       <AlertDialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
         <AlertDialogContent>
           <AlertDialogHeader>

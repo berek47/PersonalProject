@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { getInstructorStats } from "@/actions/instructor";
+import { instructorApi, type InstructorStats } from "@/lib/api-client";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   BookOpenIcon,
@@ -14,23 +14,14 @@ import {
   ClockIcon,
 } from "lucide-react";
 
-type Stats = {
-  totalCourses: number;
-  publishedCourses: number;
-  totalStudents: number;
-  totalRevenue: number;
-  averageRating: number;
-  recentEnrollments: any[];
-};
-
 export default function InstructorAnalyticsPage() {
-  const [stats, setStats] = useState<Stats | null>(null);
+  const [stats, setStats] = useState<InstructorStats | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     async function fetchStats() {
       try {
-        const data = await getInstructorStats();
+        const data = await instructorApi.getStats();
         setStats(data);
       } catch (error) {
         console.error("Failed to fetch stats");
@@ -58,7 +49,6 @@ export default function InstructorAnalyticsPage() {
         </p>
       </div>
 
-      {/* Overview Stats */}
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
@@ -117,9 +107,7 @@ export default function InstructorAnalyticsPage() {
         </Card>
       </div>
 
-      {/* Charts Section */}
       <div className="grid gap-6 lg:grid-cols-2">
-        {/* Engagement Overview */}
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
@@ -157,7 +145,6 @@ export default function InstructorAnalyticsPage() {
           </CardContent>
         </Card>
 
-        {/* Recent Enrollments */}
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
@@ -190,7 +177,6 @@ export default function InstructorAnalyticsPage() {
         </Card>
       </div>
 
-      {/* Performance Tips */}
       <Card>
         <CardHeader>
           <CardTitle>Tips to Improve Performance</CardTitle>

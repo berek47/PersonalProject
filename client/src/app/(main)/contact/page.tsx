@@ -33,14 +33,14 @@ const contactInfo = [
   {
     icon: PhoneIcon,
     title: "Phone",
-    value: "+1 (555) 123-4567",
-    description: "Mon-Fri, 9am-6pm EST",
+    value: "+251 91 234 5678",
+    description: "Mon-Fri, 9am-6pm EAT",
   },
   {
     icon: MapPinIcon,
     title: "Office",
-    value: "123 Learning Street",
-    description: "San Francisco, CA 94102",
+    value: "Bole, Addis Ababa",
+    description: "Ethiopia",
   },
   {
     icon: ClockIcon,
@@ -86,7 +86,6 @@ export default function ContactPage() {
     e.preventDefault();
     setIsSubmitting(true);
 
-    // Simulate form submission
     await new Promise((resolve) => setTimeout(resolve, 1000));
 
     toast.success("Message sent successfully! We'll get back to you soon.");
@@ -96,7 +95,6 @@ export default function ContactPage() {
 
   return (
     <main>
-      {/* Hero Section */}
       <section className="bg-gradient-to-b from-primary/5 to-background py-16">
         <div className="mx-auto max-w-7xl px-4 text-center">
           <h1 className="mb-4 text-4xl font-bold tracking-tight">
@@ -109,7 +107,6 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* Contact Info Cards */}
       <section className="py-12">
         <div className="mx-auto max-w-7xl px-4">
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -132,12 +129,9 @@ export default function ContactPage() {
           </div>
         </div>
       </section>
-
-      {/* Contact Form & FAQ */}
       <section className="py-12">
         <div className="mx-auto max-w-7xl px-4">
           <div className="grid gap-12 lg:grid-cols-2">
-            {/* Contact Form */}
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
@@ -220,7 +214,6 @@ export default function ContactPage() {
               </CardContent>
             </Card>
 
-            {/* FAQ */}
             <div>
               <h2 className="mb-6 text-2xl font-bold">
                 Frequently Asked Questions
@@ -244,7 +237,6 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* Map Section (Placeholder) */}
       <section className="bg-muted/30 py-12">
         <div className="mx-auto max-w-7xl px-4">
           <Card className="overflow-hidden">
@@ -253,7 +245,7 @@ export default function ContactPage() {
                 <BuildingIcon className="mx-auto mb-4 size-12 text-muted-foreground" />
                 <h3 className="text-lg font-semibold">BT Learn Headquarters</h3>
                 <p className="text-muted-foreground">
-                  123 Learning Street, San Francisco, CA 94102
+                  Bole, Addis Ababa, Ethiopia
                 </p>
               </div>
             </div>

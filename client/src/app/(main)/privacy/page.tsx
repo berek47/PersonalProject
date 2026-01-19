@@ -110,10 +110,10 @@ We encourage you to review this Privacy Policy periodically to stay informed abo
     content: `If you have any questions about this Privacy Policy or our privacy practices, please contact us at:
 
 Email: privacy@berekettadesse.com
-Address: 123 Learning Street, San Francisco, CA 94102
-Phone: +1 (555) 123-4567
+Address: Bole, Addis Ababa, Ethiopia
+Phone: +251 91 234 5678
 
-For data protection inquiries in the European Union, you may also contact our Data Protection Officer at dpo@berekettadesse.com.`,
+For data protection inquiries, you may also contact our Data Protection Officer at dpo@berekettadesse.com.`,
   },
 ];
 
@@ -127,7 +127,6 @@ export default function PrivacyPage() {
   return (
     <main className="py-12">
       <div className="mx-auto max-w-4xl px-4">
-        {/* Header */}
         <div className="mb-12 text-center">
           <div className="mx-auto mb-4 flex size-16 items-center justify-center rounded-full bg-primary/10">
             <ShieldCheckIcon className="size-8 text-primary" />
@@ -137,8 +136,6 @@ export default function PrivacyPage() {
             Last updated: {lastUpdated}
           </p>
         </div>
-
-        {/* Introduction */}
         <Card className="mb-8">
           <CardHeader>
             <CardTitle>Your Privacy Matters</CardTitle>
@@ -157,7 +154,6 @@ export default function PrivacyPage() {
           </CardContent>
         </Card>
 
-        {/* Sections */}
         <div className="space-y-6">
           {sections.map((section, index) => (
             <Card key={index}>
@@ -173,7 +169,6 @@ export default function PrivacyPage() {
           ))}
         </div>
 
-        {/* Footer Note */}
         <div className="mt-12 rounded-lg border bg-muted/30 p-6 text-center">
           <p className="text-sm text-muted-foreground">
             By using BT Learn, you acknowledge that you have read and understood

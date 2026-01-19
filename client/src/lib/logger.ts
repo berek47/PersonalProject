@@ -1,6 +1,3 @@
-// Simple logger that works with Next.js Turbopack
-// Using console instead of pino to avoid worker thread issues
-
 const isProduction = process.env.NODE_ENV === "production";
 const logLevel = process.env.LOG_LEVEL || (isProduction ? "info" : "debug");
 
@@ -36,7 +33,6 @@ export const logger = {
   },
 };
 
-// Structured logging helpers
 export const log = {
   info: (message: string, data?: Record<string, unknown>) => {
     logger.info({ ...data }, message);
@@ -66,7 +62,6 @@ export const log = {
     logger.debug({ ...data }, message);
   },
 
-  // Specific event loggers
   auth: (
     event: "login" | "logout" | "signup" | "password_reset" | "email_verified",
     userId?: string,

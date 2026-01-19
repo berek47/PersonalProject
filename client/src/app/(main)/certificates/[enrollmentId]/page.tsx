@@ -1,4 +1,4 @@
-import { getEnrollmentById } from "@/actions/enrollments";
+import { enrollmentsServerApi } from "@/lib/server-api";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { requireAuth } from "@/lib/auth-helpers";
@@ -23,17 +23,15 @@ export default async function CertificatePage({ params }: CertificatePageProps) 
 
   let enrollment;
   try {
-    enrollment = await getEnrollmentById(enrollmentId);
+    const result = await enrollmentsServerApi.getById(enrollmentId);
+    enrollment = result.data;
   } catch {
     notFound();
   }
-
-  // Verify the certificate belongs to the current user
   if (enrollment.userId !== user.id) {
     redirect("/my-courses");
   }
 
-  // Must be completed to view certificate
   if (!enrollment.completedAt) {
     redirect(`/learn/${enrollment.course.slug}`);
   }
@@ -49,15 +47,13 @@ export default async function CertificatePage({ params }: CertificatePageProps) 
         </Button>
       </div>
 
-      {/* Certificate */}
       <Card className="overflow-hidden">
         <div className="relative bg-gradient-to-br from-primary/10 via-primary/5 to-background p-8 md:p-12">
-          {/* Decorative Border */}
+
           <div className="absolute inset-4 border-2 border-primary/20 rounded-lg" />
           <div className="absolute inset-6 border border-primary/10 rounded-lg" />
 
           <div className="relative space-y-8 text-center">
-            {/* Header */}
             <div>
               <AwardIcon className="mx-auto size-16 text-primary" />
               <h1 className="mt-4 text-3xl font-bold md:text-4xl">
@@ -68,14 +64,12 @@ export default async function CertificatePage({ params }: CertificatePageProps) 
               </p>
             </div>
 
-            {/* Recipient Name */}
             <div className="py-4">
               <p className="text-2xl font-semibold text-primary md:text-3xl">
                 {enrollment.user.name}
               </p>
             </div>
 
-            {/* Achievement */}
             <div>
               <p className="text-muted-foreground">
                 has successfully completed the course
@@ -88,7 +82,6 @@ export default async function CertificatePage({ params }: CertificatePageProps) 
               </p>
             </div>
 
-            {/* Date & Details */}
             <div className="border-t pt-8">
               <p className="text-muted-foreground">
                 Completed on{" "}
@@ -101,7 +94,6 @@ export default async function CertificatePage({ params }: CertificatePageProps) 
               </p>
             </div>
 
-            {/* Signature */}
             <div className="flex justify-center gap-8 pt-4 md:gap-16">
               <div className="text-center">
                 <div className="mb-2 h-px w-32 bg-border" />
@@ -115,7 +107,6 @@ export default async function CertificatePage({ params }: CertificatePageProps) 
         </div>
       </Card>
 
-      {/* Actions */}
       <CertificateActions courseTitle={enrollment.course.title} />
     </main>
   );

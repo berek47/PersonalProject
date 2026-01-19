@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { getInstructorApplications, approveApplication, rejectApplication } from "@/actions/admin";
+import { adminApi } from "@/lib/api-client";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -46,15 +46,15 @@ type Application = {
   sampleVideo: string | null;
   linkedin: string | null;
   website: string | null;
-  reviewedAt: Date | null;
+  reviewedAt: string | null;
   reviewNotes: string | null;
-  createdAt: Date;
+  createdAt: string;
   user: {
     id: string;
     name: string;
     email: string;
     image: string | null;
-    createdAt: Date;
+    createdAt: string;
   };
 };
 
@@ -74,7 +74,7 @@ export default function ApplicationsPage() {
   async function fetchApplications() {
     setLoading(true);
     try {
-      const data = await getInstructorApplications({ status: statusFilter, page });
+      const data = await adminApi.getApplications({ status: statusFilter, page });
       setApplications(data.applications as Application[]);
       setTotalPages(data.pages);
     } catch (error) {
@@ -90,7 +90,7 @@ export default function ApplicationsPage() {
 
   async function handleApprove(applicationId: string) {
     try {
-      await approveApplication(applicationId, approveNotes);
+      await adminApi.approveApplication(applicationId, approveNotes);
       toast.success("Application approved! User is now an instructor.");
       setDetailsOpen(false);
       setSelectedApp(null);
@@ -105,7 +105,7 @@ export default function ApplicationsPage() {
     if (!selectedApp || !rejectReason) return;
 
     try {
-      await rejectApplication(selectedApp.id, rejectReason);
+      await adminApi.rejectApplication(selectedApp.id, rejectReason);
       toast.success("Application rejected");
       setRejectDialogOpen(false);
       setDetailsOpen(false);
@@ -210,7 +210,6 @@ export default function ApplicationsPage() {
             </div>
           )}
 
-          {/* Pagination */}
           {totalPages > 1 && (
             <div className="mt-6 flex justify-center gap-2">
               <Button
@@ -235,7 +234,6 @@ export default function ApplicationsPage() {
         </CardContent>
       </Card>
 
-      {/* Application Details Dialog */}
       <Dialog open={detailsOpen} onOpenChange={setDetailsOpen}>
         <DialogContent className="max-h-[90vh] max-w-2xl overflow-y-auto">
           {selectedApp && (
@@ -251,7 +249,6 @@ export default function ApplicationsPage() {
               </DialogHeader>
 
               <div className="space-y-6">
-                {/* Applicant Info */}
                 <div className="flex items-center gap-4 rounded-lg bg-muted p-4">
                   <div className="flex size-16 items-center justify-center rounded-full bg-primary/10">
                     {selectedApp.user.image ? (
@@ -269,7 +266,6 @@ export default function ApplicationsPage() {
                   </div>
                 </div>
 
-                {/* Bio */}
                 <div>
                   <Label className="flex items-center gap-2">
                     <UserIcon className="size-4" /> Bio
@@ -277,7 +273,6 @@ export default function ApplicationsPage() {
                   <p className="mt-1 text-sm text-muted-foreground">{selectedApp.bio}</p>
                 </div>
 
-                {/* Expertise */}
                 <div>
                   <Label className="flex items-center gap-2">
                     <BriefcaseIcon className="size-4" /> Areas of Expertise
@@ -285,7 +280,6 @@ export default function ApplicationsPage() {
                   <p className="mt-1 text-sm text-muted-foreground">{selectedApp.expertise}</p>
                 </div>
 
-                {/* Experience */}
                 <div>
                   <Label className="flex items-center gap-2">
                     <BriefcaseIcon className="size-4" /> Teaching/Professional Experience
@@ -293,7 +287,6 @@ export default function ApplicationsPage() {
                   <p className="mt-1 text-sm text-muted-foreground">{selectedApp.experience}</p>
                 </div>
 
-                {/* Course Topic */}
                 <div>
                   <Label className="flex items-center gap-2">
                     <BookOpenIcon className="size-4" /> Proposed Course Topic
@@ -301,7 +294,6 @@ export default function ApplicationsPage() {
                   <p className="mt-1 text-sm text-muted-foreground">{selectedApp.courseTopic}</p>
                 </div>
 
-                {/* Links */}
                 <div className="flex flex-wrap gap-4">
                   {selectedApp.sampleVideo && (
                     <a
@@ -338,7 +330,6 @@ export default function ApplicationsPage() {
                   )}
                 </div>
 
-                {/* Review Notes (if already reviewed) */}
                 {selectedApp.reviewNotes && (
                   <div className="rounded-lg bg-muted p-4">
                     <Label>Review Notes</Label>
@@ -351,7 +342,6 @@ export default function ApplicationsPage() {
                   </div>
                 )}
 
-                {/* Approve Notes (for pending applications) */}
                 {selectedApp.status === "PENDING" && (
                   <div>
                     <Label htmlFor="approveNotes">Notes (optional)</Label>
@@ -388,7 +378,6 @@ export default function ApplicationsPage() {
         </DialogContent>
       </Dialog>
 
-      {/* Reject Dialog */}
       <Dialog open={rejectDialogOpen} onOpenChange={setRejectDialogOpen}>
         <DialogContent>
           <DialogHeader>

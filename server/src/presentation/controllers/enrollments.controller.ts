@@ -90,16 +90,14 @@ export class EnrollmentsController {
 
       const { id } = req.params;
 
-      const enrollment = await this.enrollmentRepository.findById(id);
+      const enrollment = await this.enrollmentRepository.findByIdForCertificate(id);
       if (!enrollment) {
         throw new NotFoundError('Enrollment not found');
       }
 
-      // Check if user is the enrolled student, instructor, or admin
-      const course = await this.courseRepository.findById(enrollment.courseId);
+      // Check if user is the enrolled student or admin
       if (
         enrollment.userId !== req.user.userId &&
-        course?.instructorId !== req.user.userId &&
         req.user.role !== 'ADMIN'
       ) {
         throw new ForbiddenError('You do not have permission to view this enrollment');
@@ -107,7 +105,34 @@ export class EnrollmentsController {
 
       res.json({
         success: true,
-        data: { enrollment },
+        data: enrollment,
+      });
+    } catch (error) {
+      next(error);
+    }
+  };
+
+  getEnrollmentByCourseSlug = async (req: AuthRequest, res: Response, next: NextFunction): Promise<void> => {
+    try {
+      if (!req.user) {
+        throw new UnauthorizedError('Authentication required');
+      }
+
+      const { slug } = req.params;
+
+      const course = await this.courseRepository.findBySlug(slug);
+      if (!course) {
+        throw new NotFoundError('Course not found');
+      }
+
+      const enrollment = await this.enrollmentRepository.findByUserAndCourseWithProgress(
+        req.user.userId,
+        course.id
+      );
+
+      res.json({
+        success: true,
+        data: enrollment || null,
       });
     } catch (error) {
       next(error);

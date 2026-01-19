@@ -16,7 +16,6 @@ class PrismaService {
         ],
       });
 
-      // Log queries in development
       if (process.env.NODE_ENV === 'development') {
         PrismaService.instance.$on('query' as never, (e: any) => {
           logger.debug({ query: e.query, params: e.params, duration: e.duration }, 'Prisma Query');

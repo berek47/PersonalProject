@@ -15,7 +15,6 @@ function getStripeInstance(): Stripe {
   });
 }
 
-// Lazy initialization to avoid errors during build
 let stripeInstance: Stripe | null = null;
 
 export const stripe = new Proxy({} as Stripe, {
@@ -23,12 +22,10 @@ export const stripe = new Proxy({} as Stripe, {
     if (!stripeInstance) {
       stripeInstance = getStripeInstance();
     }
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     return (stripeInstance as any)[prop];
   },
 });
 
 export function formatAmountForStripe(amount: number): number {
-  // Stripe expects amounts in cents
   return Math.round(amount * 100);
 }

@@ -1,5 +1,4 @@
-import { getCourseBySlug } from "@/actions/courses";
-import { getEnrollmentWithProgress } from "@/actions/enrollments";
+import { coursesServerApi, enrollmentsServerApi } from "@/lib/server-api";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -34,14 +33,19 @@ export default async function LearnCoursePage({ params }: LearnCoursePageProps) 
 
   let course;
   try {
-    course = await getCourseBySlug(courseSlug);
+    const result = await coursesServerApi.getBySlug(courseSlug);
+    course = result.data.course;
   } catch {
     notFound();
   }
 
   let enrollment;
   try {
-    enrollment = await getEnrollmentWithProgress(course.id);
+    const result = await enrollmentsServerApi.getByUserAndCourse(courseSlug);
+    if (!result.data) {
+      redirect(`/courses/${courseSlug}`);
+    }
+    enrollment = result.data;
   } catch {
     redirect(`/courses/${courseSlug}`);
   }
@@ -51,7 +55,6 @@ export default async function LearnCoursePage({ params }: LearnCoursePageProps) 
     enrollment.lessonProgress.map((p) => p.lessonId)
   );
 
-  // Find next lesson (first uncompleted lesson)
   const nextLesson = publishedLessons.find(
     (lesson) => !completedLessonIds.has(lesson.id)
   );
@@ -122,7 +125,6 @@ export default async function LearnCoursePage({ params }: LearnCoursePageProps) 
           </CardContent>
         </Card>
 
-        {/* Lesson List */}
         <Card>
           <CardHeader>
             <CardTitle>Course Content</CardTitle>

@@ -13,6 +13,7 @@ const enrollmentsController = new EnrollmentsController(enrollmentRepository, co
 
 router.get('/my-enrollments', authenticate, enrollmentsController.getUserEnrollments);
 router.get('/course/:courseId', authenticate, enrollmentsController.getCourseEnrollments);
+router.get('/course-slug/:slug', authenticate, enrollmentsController.getEnrollmentByCourseSlug);
 router.get('/:id', authenticate, enrollmentsController.getEnrollmentById);
 router.post('/', authenticate, createRateLimiter, enrollmentsController.createEnrollment);
 router.put('/:id', authenticate, enrollmentsController.updateEnrollment);

@@ -1,4 +1,4 @@
-import { getUserEnrollments } from "@/actions/enrollments";
+import { enrollmentsServerApi } from "@/lib/server-api";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
@@ -34,18 +34,16 @@ export default async function DashboardPage() {
 
   if (!user) unauthorized();
 
-  const enrollments = await getUserEnrollments();
+  const { data: enrollments } = await enrollmentsServerApi.getMyEnrollments();
   const completedCourses = enrollments.filter((e) => e.completedAt);
   const inProgressCourses = enrollments.filter((e) => !e.completedAt);
 
-  // Calculate total progress across all courses
   const totalLessons = enrollments.reduce((acc, e) => acc + e.course._count.lessons, 0);
   const completedLessons = enrollments.reduce((acc, e) => acc + e._count.lessonProgress, 0);
   const overallProgress = totalLessons > 0 ? Math.round((completedLessons / totalLessons) * 100) : 0;
 
   return (
     <main className="min-h-screen">
-      {/* Hero Section */}
       <section className="relative overflow-hidden bg-gradient-to-br from-primary/10 via-background to-accent/10 py-12">
         <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9ImN1cnJlbnRDb2xvciIgZmlsbC1vcGFjaXR5PSIwLjAyIj48Y2lyY2xlIGN4PSIzMCIgY3k9IjMwIiByPSIyIi8+PC9nPjwvZz48L3N2Zz4=')] opacity-50" />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -91,7 +89,6 @@ export default async function DashboardPage() {
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         {!user.emailVerified && <EmailVerificationAlert />}
 
-        {/* Stats Grid */}
         <div className="mb-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           <StatsCard
             icon={BookOpenIcon}
@@ -123,9 +120,7 @@ export default async function DashboardPage() {
           />
         </div>
 
-        {/* Main Content Grid */}
         <div className="grid gap-8 lg:grid-cols-3">
-          {/* Continue Learning - Takes 2 columns */}
           <div className="lg:col-span-2">
             <div className="mb-6 flex items-center justify-between">
               <h2 className="text-xl font-semibold">Continue Learning</h2>
@@ -209,9 +204,7 @@ export default async function DashboardPage() {
             )}
           </div>
 
-          {/* Sidebar */}
           <div className="space-y-6">
-            {/* Achievements */}
             <div className="rounded-2xl border bg-card p-6">
               <h3 className="mb-4 flex items-center gap-2 font-semibold">
                 <GraduationCapIcon className="size-5 text-primary" />
@@ -257,7 +250,6 @@ export default async function DashboardPage() {
               )}
             </div>
 
-            {/* Quick Actions */}
             <div className="rounded-2xl border bg-card p-6">
               <h3 className="mb-4 font-semibold">Quick Actions</h3>
               <div className="space-y-2">

@@ -1,4 +1,3 @@
-// Course status is now a string in the database
 export type CourseStatus = 'DRAFT' | 'PUBLISHED' | 'ARCHIVED';
 export type Difficulty = 'BEGINNER' | 'INTERMEDIATE' | 'ADVANCED';
 
@@ -8,7 +7,7 @@ export interface Course {
   slug: string;
   description: string;
   thumbnail?: string | null;
-  price: number | any; // Decimal in DB
+  price: number | any; 
   difficulty: string;
   status: string;
   instructorId: string;

@@ -1,4 +1,4 @@
-import { getInstructorStats } from "@/actions/instructor";
+import { instructorApi } from "@/lib/server-api";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import {
@@ -13,7 +13,7 @@ import {
 import Link from "next/link";
 
 export default async function InstructorDashboard() {
-  const stats = await getInstructorStats();
+  const stats = await instructorApi.getStats();
 
   const statCards = [
     {
@@ -64,8 +64,6 @@ export default async function InstructorDashboard() {
           </Link>
         </Button>
       </div>
-
-      {/* Stats Grid */}
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {statCards.map((stat) => (
           <Card key={stat.title}>
@@ -85,9 +83,7 @@ export default async function InstructorDashboard() {
         ))}
       </div>
 
-      {/* Quick Actions */}
       <div className="grid gap-6 lg:grid-cols-2">
-        {/* Recent Enrollments */}
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
@@ -120,7 +116,6 @@ export default async function InstructorDashboard() {
           </CardContent>
         </Card>
 
-        {/* Quick Links */}
         <Card>
           <CardHeader>
             <CardTitle>Quick Actions</CardTitle>

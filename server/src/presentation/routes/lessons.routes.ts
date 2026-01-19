@@ -12,11 +12,12 @@ const courseRepository = new CourseRepositoryImpl(prisma);
 const lessonsController = new LessonsController(lessonRepository, courseRepository);
 
 router.get('/course/:courseId', lessonsController.getCourseLessons);
-router.get('/:id', lessonsController.getLessonById);
 router.get('/course/:courseId/slug/:slug', lessonsController.getLessonBySlug);
+router.get('/:id', lessonsController.getLessonById);
 router.post('/course/:courseId', authenticate, authorize('INSTRUCTOR', 'ADMIN'), createRateLimiter, lessonsController.createLesson);
 router.put('/:id', authenticate, authorize('INSTRUCTOR', 'ADMIN'), lessonsController.updateLesson);
 router.delete('/:id', authenticate, authorize('INSTRUCTOR', 'ADMIN'), lessonsController.deleteLesson);
 router.put('/course/:courseId/reorder', authenticate, authorize('INSTRUCTOR', 'ADMIN'), lessonsController.reorderLessons);
+router.post('/:id/complete', authenticate, lessonsController.markComplete);
 
 export default router;

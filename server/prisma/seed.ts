@@ -3,43 +3,32 @@ import { PrismaClient } from "@prisma/client";
 const prisma = new PrismaClient();
 
 async function main() {
-  console.log("🌱 Starting seed...");
+  console.log(" Starting seed...");
 
-  // Get the first user to be the instructor (or create one if needed)
   let instructor = await prisma.user.findFirst({
     where: { role: "INSTRUCTOR" },
   });
 
   if (!instructor) {
-    // Check if there's any user we can make an instructor
     const anyUser = await prisma.user.findFirst();
     if (anyUser) {
       instructor = await prisma.user.update({
         where: { id: anyUser.id },
         data: { role: "INSTRUCTOR" },
       });
-      console.log(`✅ Updated user ${instructor.firstName} ${instructor.lastName} to INSTRUCTOR role`);
+      console.log(` Updated user ${instructor.name} to INSTRUCTOR role`);
     }
   }
 
   if (!instructor) {
-    console.log("❌ No users found. Creating a default instructor...");
-    instructor = await prisma.user.create({
-      data: {
-        email: "instructor@learnhub.com",
-        password: "$2a$10$rQnM.KfJKcKzBTW.EB7BxeZ8vC2V.N5E6n1kMVhF2r5c5L5r5r5r5", // hashed "password123"
-        firstName: "John",
-        lastName: "Doe",
-        role: "INSTRUCTOR",
-        bio: "Senior Software Engineer with 10+ years of experience teaching web development.",
-      },
-    });
-    console.log(`✅ Created instructor: ${instructor.firstName} ${instructor.lastName}`);
+    console.log(" No users found. Please create a user account first via sign-up, then run seed again.");
+    console.log("   The seed will promote the first user to INSTRUCTOR role.");
+    process.exit(1);
   }
 
-  console.log(`👤 Using instructor: ${instructor.firstName} ${instructor.lastName} (${instructor.email})`);
+  const instructorUser = instructor;
+  console.log(` Using instructor: ${instructorUser.name} (${instructorUser.email})`);
 
-  // Create categories
   const categories = [
     { name: "Web Development", slug: "web-development", description: "Learn to build modern websites and web applications" },
     { name: "Mobile Development", slug: "mobile-development", description: "Build iOS and Android applications" },
@@ -49,7 +38,7 @@ async function main() {
     { name: "Cybersecurity", slug: "cybersecurity", description: "Protect systems and networks from threats" },
   ];
 
-  console.log("📁 Creating categories...");
+  console.log(" Creating categories...");
   for (const cat of categories) {
     await prisma.category.upsert({
       where: { slug: cat.slug },
@@ -57,9 +46,8 @@ async function main() {
       create: cat,
     });
   }
-  console.log(`✅ Created ${categories.length} categories`);
+  console.log(` Created ${categories.length} categories`);
 
-  // Fetch created categories
   const webDev = await prisma.category.findUnique({ where: { slug: "web-development" } });
   const mobileDev = await prisma.category.findUnique({ where: { slug: "mobile-development" } });
   const dataScience = await prisma.category.findUnique({ where: { slug: "data-science" } });
@@ -67,7 +55,6 @@ async function main() {
   const uiux = await prisma.category.findUnique({ where: { slug: "ui-ux-design" } });
   const security = await prisma.category.findUnique({ where: { slug: "cybersecurity" } });
 
-  // Real courses with actual content
   const courses = [
     {
       title: "The Complete 2024 Web Development Bootcamp",
@@ -203,7 +190,7 @@ async function main() {
     },
   ];
 
-  console.log("📚 Creating courses and lessons...");
+  console.log(" Creating courses and lessons...");
   for (const courseData of courses) {
     const { lessons, ...course } = courseData;
 
@@ -212,35 +199,34 @@ async function main() {
     });
 
     if (existingCourse) {
-      console.log(`⏭️  Course "${course.title}" already exists, skipping...`);
+      console.log(`  Course "${course.title}" already exists, skipping...`);
       continue;
     }
 
     const createdCourse = await prisma.course.create({
       data: {
         ...course,
-        instructorId: instructor.id,
+        instructorId: instructorUser.id,
         status: "PUBLISHED",
       },
     });
 
-    // Create lessons for this course
     for (let i = 0; i < lessons.length; i++) {
       await prisma.lesson.create({
         data: {
           ...lessons[i],
           courseId: createdCourse.id,
           order: i + 1,
-          videoUrl: `https://www.youtube.com/watch?v=dQw4w9WgXcQ`, // Placeholder
+          videoUrl: `https://www.youtube.com/watch?v=dQw4w9WgXcQ`,
         },
       });
     }
 
-    console.log(`✅ Created course: ${course.title} with ${lessons.length} lessons`);
+    console.log(` Created course: ${course.title} with ${lessons.length} lessons`);
   }
 
   console.log("\n🎉 Seed completed successfully!");
-  console.log(`📊 Summary:`);
+  console.log(` Summary:`);
 
   const categoryCount = await prisma.category.count();
   const courseCount = await prisma.course.count();
@@ -253,7 +239,7 @@ async function main() {
 
 main()
   .catch((e) => {
-    console.error("❌ Seed failed:", e);
+    console.error(" Seed failed:", e);
     process.exit(1);
   })
   .finally(async () => {

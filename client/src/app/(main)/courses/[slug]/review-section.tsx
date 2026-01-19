@@ -1,6 +1,6 @@
 "use client";
 
-import { createReview, deleteReview } from "@/actions/reviews";
+import { reviewsApi } from "@/lib/api-client";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -21,7 +21,7 @@ interface Review {
   id: string;
   rating: number;
   comment: string | null;
-  createdAt: Date;
+  createdAt: string;
   user: {
     id: string;
     name: string;
@@ -55,7 +55,7 @@ export function ReviewSection({
     e.preventDefault();
     startTransition(async () => {
       try {
-        await createReview(courseId, {
+        await reviewsApi.create(courseId, {
           rating,
           comment: comment || undefined,
         });
@@ -74,7 +74,7 @@ export function ReviewSection({
   function handleDeleteReview(reviewId: string) {
     startTransition(async () => {
       try {
-        await deleteReview(reviewId);
+        await reviewsApi.delete(reviewId);
         toast.success("Review deleted");
         router.refresh();
       } catch (error) {

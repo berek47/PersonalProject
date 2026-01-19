@@ -1,6 +1,6 @@
 "use client";
 
-import { enrollInCourse } from "@/actions/enrollments";
+import { enrollmentsApi } from "@/lib/api-client";
 import { createCheckoutSession } from "@/actions/payments";
 import { Button } from "@/components/ui/button";
 import {
@@ -65,13 +65,13 @@ export function EnrollButton({
     startTransition(async () => {
       try {
         if (isFree) {
-          // Free course - enroll directly
-          await enrollInCourse(courseId);
+          // Free course - enroll directly via API
+          await enrollmentsApi.enroll(courseId);
           toast.success("Successfully enrolled in the course!");
           router.refresh();
           router.push(`/learn/${courseSlug}`);
         } else {
-          // Paid course - redirect to Stripe checkout
+          // Paid course - redirect to Stripe checkout (uses server action)
           const result = await createCheckoutSession(courseId);
           if (result.url) {
             window.location.href = result.url;

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { getUsers, updateUserRole, banUser, unbanUser } from "@/actions/admin";
+import { adminApi } from "@/lib/api-client";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -49,10 +49,10 @@ type User = {
   image: string | null;
   role: string;
   banned: boolean;
-  bannedAt: Date | null;
+  bannedAt: string | null;
   bannedReason: string | null;
   emailVerified: boolean;
-  createdAt: Date;
+  createdAt: string;
   _count: {
     enrollments: number;
     instructorCourses: number;
@@ -75,7 +75,7 @@ export default function UsersPage() {
   async function fetchUsers() {
     setLoading(true);
     try {
-      const data = await getUsers({ search, role: roleFilter, page });
+      const data = await adminApi.getUsers({ search, role: roleFilter, page });
       setUsers(data.users as User[]);
       setTotalPages(data.pages);
     } catch (error) {
@@ -91,7 +91,7 @@ export default function UsersPage() {
 
   async function handleRoleChange(userId: string, newRole: "STUDENT" | "INSTRUCTOR" | "ADMIN") {
     try {
-      await updateUserRole(userId, newRole);
+      await adminApi.updateUserRole(userId, newRole);
       toast.success("User role updated");
       fetchUsers();
     } catch (error: any) {
@@ -103,7 +103,7 @@ export default function UsersPage() {
     if (!selectedUser || !banReason) return;
 
     try {
-      await banUser(selectedUser.id, banReason);
+      await adminApi.banUser(selectedUser.id, banReason);
       toast.success("User banned successfully");
       setBanDialogOpen(false);
       setBanReason("");
@@ -116,7 +116,7 @@ export default function UsersPage() {
 
   async function handleUnban(userId: string) {
     try {
-      await unbanUser(userId);
+      await adminApi.unbanUser(userId);
       toast.success("User unbanned successfully");
       fetchUsers();
     } catch (error: any) {
@@ -142,7 +142,6 @@ export default function UsersPage() {
         <p className="text-muted-foreground">Manage all users on the platform</p>
       </div>
 
-      {/* Filters */}
       <Card>
         <CardContent className="flex flex-wrap gap-4 pt-6">
           <div className="relative flex-1">
@@ -168,7 +167,6 @@ export default function UsersPage() {
         </CardContent>
       </Card>
 
-      {/* Users Table */}
       <Card>
         <CardHeader>
           <CardTitle>Users ({users.length})</CardTitle>
@@ -264,7 +262,6 @@ export default function UsersPage() {
             </div>
           )}
 
-          {/* Pagination */}
           {totalPages > 1 && (
             <div className="mt-6 flex justify-center gap-2">
               <Button
@@ -289,7 +286,6 @@ export default function UsersPage() {
         </CardContent>
       </Card>
 
-      {/* Ban Dialog */}
       <Dialog open={banDialogOpen} onOpenChange={setBanDialogOpen}>
         <DialogContent>
           <DialogHeader>

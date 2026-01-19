@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { submitInstructorApplication, getMyApplication } from "@/actions/instructor";
+import { instructorApi } from "@/lib/api-client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -77,10 +77,9 @@ export default function BecomeInstructorPage() {
   useEffect(() => {
     async function checkApplication() {
       try {
-        const app = await getMyApplication();
-        setApplication(app as Application | null);
-      } catch (error) {
-        // User might not be logged in
+        const result = await instructorApi.getMyApplication();
+        setApplication(result.application as Application | null);
+      } catch {
       } finally {
         setLoading(false);
       }
@@ -93,7 +92,7 @@ export default function BecomeInstructorPage() {
     setSubmitting(true);
 
     try {
-      const result = await submitInstructorApplication({
+      await instructorApi.submitApplication({
         expertise: formData.expertise,
         experience: formData.experience,
         bio: formData.bio,
@@ -103,17 +102,12 @@ export default function BecomeInstructorPage() {
         website: formData.website || undefined,
       });
 
-      if (result.reapplied) {
-        toast.success("Application resubmitted successfully!");
-      } else {
-        toast.success("Application submitted successfully!");
-      }
-
-      // Refresh to show status
-      const app = await getMyApplication();
-      setApplication(app as Application | null);
-    } catch (error: any) {
-      toast.error(error.message || "Failed to submit application");
+      toast.success("Application submitted successfully!");
+      const result = await instructorApi.getMyApplication();
+      setApplication(result.application as Application | null);
+    } catch (error: unknown) {
+      const message = error instanceof Error ? error.message : "Failed to submit application";
+      toast.error(message);
     } finally {
       setSubmitting(false);
     }
@@ -127,7 +121,6 @@ export default function BecomeInstructorPage() {
     );
   }
 
-  // Show application status if exists
   if (application) {
     return (
       <main className="py-12">
@@ -222,7 +215,6 @@ export default function BecomeInstructorPage() {
   return (
     <main className="py-12">
       <div className="mx-auto max-w-4xl px-4">
-        {/* Hero */}
         <div className="mb-12 text-center">
           <div className="mx-auto mb-4 flex size-16 items-center justify-center rounded-full bg-primary/10">
             <GraduationCapIcon className="size-8 text-primary" />
@@ -233,8 +225,6 @@ export default function BecomeInstructorPage() {
             build your brand, and earn revenue while making a difference.
           </p>
         </div>
-
-        {/* Benefits */}
         <div className="mb-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {benefits.map((benefit) => (
             <Card key={benefit.title}>
@@ -248,8 +238,6 @@ export default function BecomeInstructorPage() {
             </Card>
           ))}
         </div>
-
-        {/* Application Form */}
         <Card>
           <CardHeader>
             <CardTitle>Instructor Application</CardTitle>

@@ -1,4 +1,4 @@
-import { getUserEnrollments } from "@/actions/enrollments";
+import { enrollmentsServerApi } from "@/lib/server-api";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
@@ -23,14 +23,13 @@ export const metadata: Metadata = {
 
 export default async function MyCoursesPage() {
   await requireAuth();
-  const enrollments = await getUserEnrollments();
+  const { data: enrollments } = await enrollmentsServerApi.getMyEnrollments();
 
   const completedCourses = enrollments.filter((e) => e.completedAt);
   const inProgressCourses = enrollments.filter((e) => !e.completedAt);
 
   return (
     <main className="min-h-screen">
-      {/* Hero Section */}
       <section className="relative overflow-hidden bg-gradient-to-br from-primary/5 via-background to-accent/5 py-12 sm:py-16">
         <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9ImN1cnJlbnRDb2xvciIgZmlsbC1vcGFjaXR5PSIwLjAyIj48Y2lyY2xlIGN4PSIzMCIgY3k9IjMwIiByPSIyIi8+PC9nPjwvZz48L3N2Zz4=')] opacity-50" />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -67,7 +66,6 @@ export default async function MyCoursesPage() {
 
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         {enrollments.length === 0 ? (
-          /* Empty State */
           <div className="py-16 text-center">
             <div className="mx-auto mb-8 flex size-32 items-center justify-center rounded-full bg-gradient-to-br from-primary/20 to-accent/20">
               <RocketIcon className="size-16 text-primary" />
@@ -86,7 +84,6 @@ export default async function MyCoursesPage() {
           </div>
         ) : (
           <div className="space-y-12">
-            {/* In Progress Section */}
             {inProgressCourses.length > 0 && (
               <div>
                 <div className="mb-6 flex items-center gap-2">
@@ -104,7 +101,6 @@ export default async function MyCoursesPage() {
               </div>
             )}
 
-            {/* Completed Section */}
             {completedCourses.length > 0 && (
               <div>
                 <div className="mb-6 flex items-center gap-2">
@@ -131,7 +127,7 @@ export default async function MyCoursesPage() {
 interface CourseProgressCardProps {
   enrollment: {
     id: string;
-    completedAt: Date | null;
+    completedAt: string | null;
     course: {
       id: string;
       title: string;
@@ -194,14 +190,12 @@ function CourseProgressCard({ enrollment }: CourseProgressCardProps) {
           )}
         </div>
 
-        {/* Play Button Overlay */}
         <div className="absolute inset-0 flex items-center justify-center opacity-0 transition-opacity group-hover:opacity-100">
           <div className="flex size-16 items-center justify-center rounded-full bg-primary/90 text-primary-foreground shadow-lg">
             <PlayCircleIcon className="size-8" />
           </div>
         </div>
 
-        {/* Progress Bar */}
         <div className="absolute bottom-0 left-0 right-0">
           <div className="h-1 bg-black/20">
             <div
@@ -214,7 +208,6 @@ function CourseProgressCard({ enrollment }: CourseProgressCardProps) {
         </div>
       </div>
 
-      {/* Content */}
       <div className="flex flex-1 flex-col p-5">
         <h3 className="mb-2 line-clamp-2 font-semibold leading-tight group-hover:text-primary">
           {enrollment.course.title}
@@ -223,7 +216,6 @@ function CourseProgressCard({ enrollment }: CourseProgressCardProps) {
           {enrollment.course.instructor.name}
         </p>
 
-        {/* Progress Info */}
         <div className="mt-auto">
           <div className="mb-2 flex items-center justify-between text-sm">
             <span className="text-muted-foreground">
@@ -237,7 +229,6 @@ function CourseProgressCard({ enrollment }: CourseProgressCardProps) {
           />
         </div>
 
-        {/* Action Button */}
         <Button
           className="mt-4 w-full gap-2"
           variant={isCompleted ? "outline" : "default"}

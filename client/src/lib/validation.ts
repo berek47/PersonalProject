@@ -1,6 +1,6 @@
 import z from "zod";
 
-// ==================== AUTH SCHEMAS ====================
+// AUTH SCHEMAS 
 
 export const passwordSchema = z
   .string()
@@ -10,7 +10,7 @@ export const passwordSchema = z
     message: "Password must contain at least one special character",
   });
 
-// ==================== COURSE SCHEMAS ====================
+// COURSE SCHEMAS
 
 export const COURSE_DIFFICULTY = ["BEGINNER", "INTERMEDIATE", "ADVANCED"] as const;
 export const COURSE_STATUS = ["DRAFT", "PUBLISHED", "ARCHIVED"] as const;
@@ -45,7 +45,7 @@ export const publishCourseSchema = z.object({
   courseId: z.string().min(1, { message: "Course ID is required" }),
 });
 
-// ==================== LESSON SCHEMAS ====================
+// LESSON SCHEMAS 
 
 export const createLessonSchema = z.object({
   title: z
@@ -74,7 +74,7 @@ export const updateLessonSchema = createLessonSchema.partial();
 
 export type UpdateLessonValues = z.infer<typeof updateLessonSchema>;
 
-// ==================== CATEGORY SCHEMAS ====================
+//  CATEGORY SCHEMAS
 
 export const categorySchema = z.object({
   name: z
@@ -90,7 +90,7 @@ export const categorySchema = z.object({
 
 export type CategoryValues = z.infer<typeof categorySchema>;
 
-// ==================== REVIEW SCHEMAS ====================
+// REVIEW SCHEMAS
 
 export const createReviewSchema = z.object({
   rating: z
@@ -109,7 +109,7 @@ export const updateReviewSchema = createReviewSchema.partial();
 
 export type UpdateReviewValues = z.infer<typeof updateReviewSchema>;
 
-// ==================== ENROLLMENT SCHEMAS ====================
+// ENROLLMENT SCHEMAS
 
 export const enrollmentSchema = z.object({
   courseId: z.string().min(1, { message: "Course ID is required" }),
@@ -117,7 +117,7 @@ export const enrollmentSchema = z.object({
 
 export type EnrollmentValues = z.infer<typeof enrollmentSchema>;
 
-// ==================== PAGINATION & FILTER SCHEMAS ====================
+// PAGINATION & FILTER SCHEMAS
 
 export const paginationSchema = z.object({
   cursor: z.string().optional(),
@@ -137,7 +137,7 @@ export const courseFiltersSchema = z.object({
 
 export type CourseFiltersValues = z.infer<typeof courseFiltersSchema>;
 
-// ==================== USER MANAGEMENT SCHEMAS ====================
+// USER MANAGEMENT SCHEMAS
 
 export const USER_ROLES = ["ADMIN", "INSTRUCTOR", "STUDENT"] as const;
 
@@ -150,7 +150,7 @@ export const updateUserRoleSchema = z.object({
 
 export type UpdateUserRoleValues = z.infer<typeof updateUserRoleSchema>;
 
-// ==================== PROGRESS SCHEMAS ====================
+// PROGRESS SCHEMAS
 
 export const markLessonCompleteSchema = z.object({
   lessonId: z.string().min(1, { message: "Lesson ID is required" }),

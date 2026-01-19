@@ -10,7 +10,6 @@ export class UserRepositoryImpl implements IUserRepository {
     const userId = randomUUID();
     const accountId = randomUUID();
 
-    // Create user and credential account in a transaction
     const result = await this.prisma.$transaction(async (tx) => {
       const user = await tx.user.create({
         data: {
@@ -23,8 +22,7 @@ export class UserRepositoryImpl implements IUserRepository {
           banned: false,
         },
       });
-
-      // Create credential account with password
+      
       await tx.account.create({
         data: {
           id: accountId,

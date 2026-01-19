@@ -42,7 +42,7 @@ export function CourseFilters({ categories, currentFilters }: CourseFiltersProps
       } else {
         params.delete(key);
       }
-      params.delete("cursor"); // Reset pagination on filter change
+      params.delete("cursor");
       router.push(`/courses?${params.toString()}`);
     });
   }
@@ -64,7 +64,6 @@ export function CourseFilters({ categories, currentFilters }: CourseFiltersProps
 
   return (
     <div className="space-y-4">
-      {/* Search Bar */}
       <form onSubmit={handleSearchSubmit} className="flex gap-3">
         <div className="relative flex-1">
           <SearchIcon className="absolute left-4 top-1/2 size-5 -translate-y-1/2 text-muted-foreground" />
@@ -85,7 +84,6 @@ export function CourseFilters({ categories, currentFilters }: CourseFiltersProps
         </Button>
       </form>
 
-      {/* Filter Dropdowns */}
       <div className="flex flex-wrap items-center gap-3">
         <Select
           value={currentFilters.categoryId || "all"}

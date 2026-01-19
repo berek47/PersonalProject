@@ -12,7 +12,7 @@ const updateProfileSchema = z.object({
 export class AuthController {
   constructor(private userRepository: IUserRepository) {}
 
-  // Get current user profile (authenticated via better-auth session)
+  // Get current user profile
   getProfile = async (req: AuthRequest, res: Response, next: NextFunction): Promise<void> => {
     try {
       if (!req.user) {

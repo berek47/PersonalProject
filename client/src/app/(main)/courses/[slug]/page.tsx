@@ -1,5 +1,4 @@
-import { getCourseBySlug, getCourseReviews } from "@/actions/courses";
-import { getEnrollment } from "@/actions/enrollments";
+import { coursesServerApi, enrollmentsServerApi, reviewsServerApi } from "@/lib/server-api";
 import { auth } from "@/lib/auth";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -34,7 +33,8 @@ export async function generateMetadata({
 }: CourseDetailPageProps): Promise<Metadata> {
   const { slug } = await params;
   try {
-    const course = await getCourseBySlug(slug);
+    const result = await coursesServerApi.getBySlug(slug);
+    const course = result.data.course;
     return {
       title: course.title,
       description: course.description.slice(0, 160),
@@ -53,7 +53,8 @@ export default async function CourseDetailPage({
 
   let course;
   try {
-    course = await getCourseBySlug(slug);
+    const result = await coursesServerApi.getBySlug(slug);
+    course = result.data.course;
   } catch {
     notFound();
   }
@@ -65,13 +66,15 @@ export default async function CourseDetailPage({
   let enrollment = null;
   if (session?.user) {
     try {
-      enrollment = await getEnrollment(course.id);
+      const result = await enrollmentsServerApi.getByUserAndCourse(slug);
+      enrollment = result.data;
     } catch {
       // Not enrolled
     }
   }
 
-  const reviews = await getCourseReviews(course.id);
+  const reviewsResult = await reviewsServerApi.getByCourse(course.id);
+  const reviews = reviewsResult.data;
   const price = Number(course.price);
   const totalDuration = course.lessons.reduce(
     (acc, lesson) => acc + (lesson.duration || 0),

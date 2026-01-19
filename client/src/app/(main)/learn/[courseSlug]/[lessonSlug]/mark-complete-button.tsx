@@ -1,6 +1,6 @@
 "use client";
 
-import { markLessonComplete } from "@/actions/enrollments";
+import { lessonsApi } from "@/lib/api-client";
 import { Button } from "@/components/ui/button";
 import { CheckCircleIcon, CircleIcon, Loader2Icon } from "lucide-react";
 import { useRouter } from "next/navigation";
@@ -9,7 +9,6 @@ import { toast } from "sonner";
 
 interface MarkCompleteButtonProps {
   lessonId: string;
-  courseId: string;
   isCompleted: boolean;
   nextLessonSlug?: string;
   courseSlug: string;
@@ -17,7 +16,6 @@ interface MarkCompleteButtonProps {
 
 export function MarkCompleteButton({
   lessonId,
-  courseId,
   isCompleted,
   nextLessonSlug,
   courseSlug,
@@ -30,11 +28,11 @@ export function MarkCompleteButton({
 
     startTransition(async () => {
       try {
-        const result = await markLessonComplete(lessonId, courseId);
+        const result = await lessonsApi.markComplete(lessonId);
 
-        if (result.courseCompleted) {
+        if (result.data.courseCompleted) {
           toast.success("Congratulations! You have completed the course!");
-          router.push(`/certificates/${result.enrollmentId}`);
+          router.push(`/certificates/${result.data.enrollmentId}`);
         } else {
           toast.success("Lesson marked as complete");
           if (nextLessonSlug) {

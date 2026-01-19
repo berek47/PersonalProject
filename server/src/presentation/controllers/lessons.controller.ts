@@ -2,8 +2,9 @@ import { Request, Response, NextFunction } from 'express';
 import { z } from 'zod';
 import { ILessonRepository } from '../../domain/repositories/lesson.repository';
 import { ICourseRepository } from '../../domain/repositories/course.repository';
-import { NotFoundError, ForbiddenError, UnauthorizedError } from '../../shared/errors/app-error';
+import { NotFoundError, ForbiddenError, UnauthorizedError, BadRequestError } from '../../shared/errors/app-error';
 import { AuthRequest } from '../middleware/auth.middleware';
+import { prisma } from '../../infrastructure/database/prisma.service';
 
 const createLessonSchema = z.object({
   title: z.string().min(1, 'Lesson title is required'),
@@ -21,6 +22,7 @@ const updateLessonSchema = z.object({
   videoUrl: z.string().url().optional(),
   duration: z.number().min(0).optional(),
   order: z.number().min(0).optional(),
+  isPublished: z.boolean().optional(),
 });
 
 const reorderLessonsSchema = z.object({
@@ -222,6 +224,91 @@ export class LessonsController {
       res.json({
         success: true,
         message: 'Lessons reordered successfully',
+      });
+    } catch (error) {
+      next(error);
+    }
+  };
+
+  markComplete = async (req: AuthRequest, res: Response, next: NextFunction): Promise<void> => {
+    try {
+      if (!req.user) {
+        throw new UnauthorizedError('Authentication required');
+      }
+
+      const { id } = req.params;
+      const userId = req.user.userId;
+
+      const lesson = await this.lessonRepository.findById(id);
+      if (!lesson) {
+        throw new NotFoundError('Lesson not found');
+      }
+
+      // Verify user is enrolled in the course
+      const enrollment = await prisma.enrollment.findUnique({
+        where: {
+          userId_courseId: {
+            userId,
+            courseId: lesson.courseId,
+          },
+        },
+        include: { course: { include: { lessons: true } } },
+      });
+
+      if (!enrollment) {
+        throw new ForbiddenError('You must be enrolled in this course to mark lessons complete');
+      }
+
+      // Create or update lesson progress
+      await prisma.lessonProgress.upsert({
+        where: {
+          userId_lessonId: {
+            userId,
+            lessonId: id,
+          },
+        },
+        update: {
+          isCompleted: true,
+          completedAt: new Date(),
+        },
+        create: {
+          userId,
+          lessonId: id,
+          isCompleted: true,
+          completedAt: new Date(),
+        },
+      });
+
+      // Calculate new progress percentage
+      const totalLessons = enrollment.course.lessons.length;
+      const completedLessons = await prisma.lessonProgress.count({
+        where: {
+          userId,
+          lesson: { courseId: lesson.courseId },
+          isCompleted: true,
+        },
+      });
+
+      const progressPercent = totalLessons > 0 ? Math.round((completedLessons / totalLessons) * 100) : 0;
+
+      // Update enrollment progress
+      const courseCompleted = progressPercent === 100 && !enrollment.completedAt;
+      await prisma.enrollment.update({
+        where: { id: enrollment.id },
+        data: {
+          progressPercent,
+          completedAt: courseCompleted ? new Date() : enrollment.completedAt,
+        },
+      });
+
+      res.json({
+        success: true,
+        message: 'Lesson marked as complete',
+        data: {
+          progressPercent,
+          courseCompleted,
+          enrollmentId: enrollment.id,
+        },
       });
     } catch (error) {
       next(error);
