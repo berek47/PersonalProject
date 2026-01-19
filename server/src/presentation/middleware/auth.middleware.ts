@@ -12,19 +12,16 @@ export interface AuthRequest extends Request {
   };
 }
 
-// Better-auth cookie name by default
+// Better-auth cookie names (production uses __Secure- prefix)
 const SESSION_COOKIE_NAME = 'better-auth.session_token';
+const SECURE_SESSION_COOKIE_NAME = '__Secure-better-auth.session_token';
 
 export const authenticate = async (req: AuthRequest, res: Response, next: NextFunction): Promise<void> => {
   try {
-    // Debug: log all cookies received
-    console.log('All cookies received:', JSON.stringify(req.cookies));
-
-    // Get session token from cookies
-    const rawSessionToken = req.cookies?.[SESSION_COOKIE_NAME];
+    // Get session token from cookies (check both secure and non-secure names)
+    const rawSessionToken = req.cookies?.[SECURE_SESSION_COOKIE_NAME] || req.cookies?.[SESSION_COOKIE_NAME];
 
     if (!rawSessionToken) {
-      console.log('Session cookie not found. Looking for:', SESSION_COOKIE_NAME);
       throw new UnauthorizedError('Authentication required');
     }
     const decodedToken = decodeURIComponent(rawSessionToken);
