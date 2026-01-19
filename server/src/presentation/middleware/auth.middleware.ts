@@ -17,10 +17,14 @@ const SESSION_COOKIE_NAME = 'better-auth.session_token';
 
 export const authenticate = async (req: AuthRequest, res: Response, next: NextFunction): Promise<void> => {
   try {
+    // Debug: log all cookies received
+    console.log('All cookies received:', JSON.stringify(req.cookies));
+
     // Get session token from cookies
     const rawSessionToken = req.cookies?.[SESSION_COOKIE_NAME];
 
     if (!rawSessionToken) {
+      console.log('Session cookie not found. Looking for:', SESSION_COOKIE_NAME);
       throw new UnauthorizedError('Authentication required');
     }
     const decodedToken = decodeURIComponent(rawSessionToken);
