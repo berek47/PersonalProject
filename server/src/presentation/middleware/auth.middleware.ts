@@ -12,13 +12,13 @@ export interface AuthRequest extends Request {
   };
 }
 
-// Better-auth cookie names (production uses __Secure- prefix)
+// Better-auth cookie names
 const SESSION_COOKIE_NAME = 'better-auth.session_token';
 const SECURE_SESSION_COOKIE_NAME = '__Secure-better-auth.session_token';
 
 export const authenticate = async (req: AuthRequest, res: Response, next: NextFunction): Promise<void> => {
   try {
-    // Get session token from cookies (check both secure and non-secure names)
+    // Get session token from cookies
     const rawSessionToken = req.cookies?.[SECURE_SESSION_COOKIE_NAME] || req.cookies?.[SESSION_COOKIE_NAME];
 
     if (!rawSessionToken) {
