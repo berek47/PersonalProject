@@ -135,7 +135,7 @@ learning-platform/
 
 ### Client (.env)
 ```env
-DATABASE_URL="postgresql://..."
+DATABASE_URL="postgresql://...&connection_limit=3"
 DIRECT_URL="postgresql://..."
 BETTER_AUTH_SECRET="your-64-char-secret"
 BETTER_AUTH_URL="http://localhost:3000"
@@ -152,7 +152,7 @@ FROM_EMAIL="noreply@yourdomain.com"
 ```env
 PORT=4000
 NODE_ENV=development
-DATABASE_URL="postgresql://..."
+DATABASE_URL="postgresql://...&connection_limit=3"
 JWT_SECRET="your-64-char-secret"
 JWT_EXPIRES_IN="7d"
 CORS_ORIGIN="http://localhost:3000"

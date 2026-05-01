@@ -44,6 +44,16 @@ const signUpSchema = z
 
 type SignUpValues = z.infer<typeof signUpSchema>;
 
+function getAuthErrorMessage(error: { message?: string | null } | null | undefined) {
+  const message = error?.message?.trim();
+
+  if (!message || /^something went wrong$/i.test(message)) {
+    return "Authentication is temporarily unavailable. Check the database connection and try again.";
+  }
+
+  return message;
+}
+
 export function SignUpForm() {
   const [error, setError] = useState<string | null>(null);
 
@@ -70,7 +80,7 @@ export function SignUpForm() {
     });
 
     if (error) {
-      setError(error.message || "Something went wrong");
+      setError(getAuthErrorMessage(error));
     } else {
       router.push(`/check-email?email=${encodeURIComponent(email)}`);
     }

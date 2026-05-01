@@ -1,6 +1,26 @@
 import { PrismaClient } from '@prisma/client';
 import { logger } from '../../shared/utils/logger';
 
+function getPrismaConnectionHint(error: unknown) {
+  const code =
+    typeof error === 'object' && error !== null && 'code' in error
+      ? String((error as { code?: unknown }).code)
+      : undefined;
+
+  if (code !== 'P1001') {
+    return undefined;
+  }
+
+  return {
+    hint: 'Prisma could not reach the configured database server.',
+    checklist: [
+      'Verify server/.env DATABASE_URL matches the Supabase Session pooler string.',
+      'For Supabase pooler connections, include ?sslmode=require.',
+      'If you copied a new password or hostname, restart the server after updating .env.',
+    ],
+  };
+}
+
 class PrismaService {
   private static instance: PrismaClient;
 
@@ -39,7 +59,10 @@ class PrismaService {
       await this.getInstance().$connect();
       logger.info('Database connected successfully');
     } catch (error) {
-      logger.error({ error }, 'Failed to connect to database');
+      logger.error(
+        { error, connectionHint: getPrismaConnectionHint(error) },
+        'Failed to connect to database'
+      );
       throw error;
     }
   }

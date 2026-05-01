@@ -1,6 +1,8 @@
 import { cookies } from "next/headers";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000/api";
+const backendAvailabilityErrorPattern =
+  /can't reach database server|max clients reached|emaxconnsession|prismaclientinitializationerror|error querying the database/i;
 
 export class ServerApiError extends Error {
   constructor(
@@ -11,6 +13,25 @@ export class ServerApiError extends Error {
     super(message);
     this.name = "ServerApiError";
   }
+}
+
+export function isServerApiUnavailable(error: unknown): error is ServerApiError {
+  return error instanceof ServerApiError && error.statusCode === 503;
+}
+
+function isBackendInfrastructureFailure(
+  statusCode: number,
+  message: string,
+  details: unknown
+) {
+  if (statusCode !== 500) {
+    return false;
+  }
+
+  const detailText =
+    typeof details === "string" ? details : details ? JSON.stringify(details) : "";
+
+  return backendAvailabilityErrorPattern.test(`${message} ${detailText}`);
 }
 
 type RequestOptions = {
@@ -45,14 +66,38 @@ export async function serverFetch<T>(
     config.body = JSON.stringify(body);
   }
 
-  const response = await fetch(`${API_URL}${endpoint}`, config);
+  let response: Response;
+
+  try {
+    response = await fetch(`${API_URL}${endpoint}`, config);
+  } catch (error) {
+    throw new ServerApiError(
+      503,
+      "Backend API is unavailable",
+      {
+        endpoint,
+        apiUrl: API_URL,
+        cause: error instanceof Error ? error.message : String(error),
+      }
+    );
+  }
 
   const data = await response.json().catch(() => ({}));
 
   if (!response.ok) {
+    const message = data.error || data.message || "Something went wrong";
+
+    if (isBackendInfrastructureFailure(response.status, message, data.details)) {
+      throw new ServerApiError(
+        503,
+        "Backend API is temporarily unavailable",
+        data.details
+      );
+    }
+
     throw new ServerApiError(
       response.status,
-      data.error || data.message || "Something went wrong",
+      message,
       data.details
     );
   }

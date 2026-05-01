@@ -1,4 +1,3 @@
-import { Badge } from "@/components/ui/badge";
 import { formatPrice } from "@/lib/utils";
 import { BookOpenIcon, StarIcon, UsersIcon } from "lucide-react";
 import Image from "next/image";
@@ -28,9 +27,12 @@ interface CourseCardProps {
 }
 
 const difficultyColors: Record<string, string> = {
-  BEGINNER: "bg-green-500/10 text-green-600 border-green-500/20",
-  INTERMEDIATE: "bg-yellow-500/10 text-yellow-600 border-yellow-500/20",
-  ADVANCED: "bg-red-500/10 text-red-600 border-red-500/20",
+  BEGINNER:
+    "border-sky-400/35 bg-sky-500/20 text-sky-800 dark:border-sky-300/35 dark:bg-sky-400/18 dark:text-sky-100",
+  INTERMEDIATE:
+    "border-amber-400/35 bg-amber-500/20 text-amber-800 dark:border-amber-300/35 dark:bg-amber-400/18 dark:text-amber-100",
+  ADVANCED:
+    "border-rose-400/35 bg-rose-500/20 text-rose-800 dark:border-rose-300/35 dark:bg-rose-400/18 dark:text-rose-100",
 };
 
 export function CourseCard({ course }: CourseCardProps) {
@@ -38,7 +40,10 @@ export function CourseCard({ course }: CourseCardProps) {
 
   return (
     <Link href={`/courses/${course.slug}`} className="group">
-      <div className="flex h-full flex-col overflow-hidden rounded-2xl border bg-card transition-all duration-300 hover:border-primary/50 hover:shadow-xl">
+      <div
+        data-testid="course-card"
+        className="flex h-full flex-col overflow-hidden rounded-2xl border bg-card transition-all duration-300 hover:border-primary/50 hover:shadow-xl hover:shadow-primary/10"
+      >
         <div className="relative aspect-video overflow-hidden">
           {course.thumbnail ? (
             <Image
@@ -55,32 +60,31 @@ export function CourseCard({ course }: CourseCardProps) {
 
           <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
 
-          <div className="absolute left-3 top-3">
-            <Badge
-              variant="outline"
-              className={`border ${difficultyColors[course.difficulty] || "bg-secondary"}`}
+          <div className="absolute left-3 top-3 z-10">
+            <span
+              className={`inline-flex min-h-9 max-w-[10rem] items-center rounded-full border px-4 py-1 text-xs font-semibold shadow-md backdrop-blur-md ${difficultyColors[course.difficulty] || "border-border/70 bg-background/85 text-foreground"}`}
             >
               {course.difficulty.charAt(0) + course.difficulty.slice(1).toLowerCase()}
-            </Badge>
+            </span>
           </div>
 
-          <div className="absolute right-3 top-3">
-            <Badge
+          <div className="absolute right-3 top-3 z-10">
+            <span
               className={
                 price === 0
-                  ? "bg-green-500 text-white hover:bg-green-600"
-                  : "bg-primary text-primary-foreground"
+                  ? "inline-flex min-h-9 items-center rounded-full bg-primary px-4 py-1 text-sm font-semibold text-primary-foreground shadow-md"
+                  : "inline-flex min-h-9 items-center rounded-full bg-primary px-4 py-1 text-sm font-semibold text-primary-foreground shadow-md"
               }
             >
               {price === 0 ? "Free" : formatPrice(price)}
-            </Badge>
+            </span>
           </div>
 
           {course.category && (
-            <div className="absolute bottom-3 left-3 translate-y-2 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
-              <Badge variant="secondary" className="bg-white/90 text-foreground">
+            <div className="absolute bottom-3 left-3 z-10 translate-y-2 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+              <span className="inline-flex min-h-11 items-center rounded-2xl border border-border/70 bg-background/88 px-4 py-2 text-sm font-medium text-foreground shadow-md backdrop-blur-md">
                 {course.category.name}
-              </Badge>
+              </span>
             </div>
           )}
         </div>

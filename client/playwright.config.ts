@@ -1,4 +1,30 @@
-import { defineConfig, devices } from "@playwright/test";
+import fs from "node:fs";
+import { chromium, defineConfig, devices, firefox, webkit } from "@playwright/test";
+
+const projects = [
+  {
+    name: "chromium",
+    device: "Desktop Chrome",
+    executablePath: chromium.executablePath(),
+  },
+  {
+    name: "firefox",
+    device: "Desktop Firefox",
+    executablePath: firefox.executablePath(),
+  },
+  {
+    name: "webkit",
+    device: "Desktop Safari",
+    executablePath: webkit.executablePath(),
+  },
+]
+  .filter(
+    ({ executablePath }) => process.env.CI || fs.existsSync(executablePath)
+  )
+  .map(({ name, device }) => ({
+    name,
+    use: { ...devices[device] },
+  }));
 
 export default defineConfig({
   testDir: "./tests",
@@ -12,24 +38,20 @@ export default defineConfig({
     trace: "on-first-retry",
     screenshot: "only-on-failure",
   },
-  projects: [
+  projects,
+  webServer: [
     {
-      name: "chromium",
-      use: { ...devices["Desktop Chrome"] },
+      command: "npm run dev",
+      cwd: "../server",
+      url: "http://localhost:4000/health",
+      reuseExistingServer: !process.env.CI,
+      timeout: 120000,
     },
     {
-      name: "firefox",
-      use: { ...devices["Desktop Firefox"] },
-    },
-    {
-      name: "webkit",
-      use: { ...devices["Desktop Safari"] },
+      command: "npm run dev",
+      url: "http://localhost:3000",
+      reuseExistingServer: !process.env.CI,
+      timeout: 120000,
     },
   ],
-  webServer: {
-    command: "npm run dev",
-    url: "http://localhost:3000",
-    reuseExistingServer: !process.env.CI,
-    timeout: 120000,
-  },
 });

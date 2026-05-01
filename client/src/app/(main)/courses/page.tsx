@@ -1,4 +1,10 @@
-import { categoriesServerApi, coursesServerApi } from "@/lib/server-api";
+import {
+  type Category,
+  type Course,
+  categoriesServerApi,
+  coursesServerApi,
+  isServerApiUnavailable,
+} from "@/lib/server-api";
 import { CourseCard } from "@/components/courses/course-card";
 import { CourseFilters } from "@/components/courses/course-filters";
 import { Button } from "@/components/ui/button";
@@ -29,21 +35,39 @@ export const metadata: Metadata = {
 
 export default async function CoursesPage({ searchParams }: CoursesPageProps) {
   const params = await searchParams;
-  const { data: categories } = await categoriesServerApi.getAll();
+  let categories: Category[] = [];
+  let courses: Course[] = [];
+  let nextCursor: string | null = null;
+  let prevCursor: string | null = null;
+  let hasMore = false;
+  let hasPrevious = false;
+  let backendUnavailable = false;
 
-  const coursesResult = await coursesServerApi.getAll({
-    search: params.search,
-    categoryId: params.categoryId,
-    difficulty: params.difficulty,
-    cursor: params.cursor,
-    limit: 12,
-  });
+  try {
+    const [categoriesResult, coursesResult] = await Promise.all([
+      categoriesServerApi.getAll(),
+      coursesServerApi.getAll({
+        search: params.search,
+        categoryId: params.categoryId,
+        difficulty: params.difficulty,
+        cursor: params.cursor,
+        limit: 12,
+      }),
+    ]);
 
-  const courses = coursesResult.data;
-  const nextCursor = coursesResult.nextCursor;
-  const prevCursor = coursesResult.prevCursor;
-  const hasMore = coursesResult.hasMore;
-  const hasPrevious = coursesResult.hasPrevious;
+    categories = categoriesResult.data;
+    courses = coursesResult.data;
+    nextCursor = coursesResult.nextCursor;
+    prevCursor = coursesResult.prevCursor;
+    hasMore = coursesResult.hasMore;
+    hasPrevious = coursesResult.hasPrevious;
+  } catch (error) {
+    if (isServerApiUnavailable(error)) {
+      backendUnavailable = true;
+    } else {
+      throw error;
+    }
+  }
 
   function buildPaginationUrl(cursor: string | null) {
     const urlParams = new URLSearchParams();
@@ -64,7 +88,7 @@ export default async function CoursesPage({ searchParams }: CoursesPageProps) {
           <div className="text-center">
             <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-4 py-2 text-sm font-medium text-primary">
               <SparklesIcon className="size-4" />
-              {courses.length}+ courses available
+              {backendUnavailable ? "Catalog preview" : `${courses.length}+ courses available`}
             </div>
             <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
               Explore Our{" "}
@@ -76,6 +100,12 @@ export default async function CoursesPage({ searchParams }: CoursesPageProps) {
               Discover expert-led courses designed to help you achieve your goals.
               Filter by category, difficulty, or search for specific topics.
             </p>
+            {backendUnavailable && (
+              <div className="mx-auto mt-6 max-w-2xl rounded-2xl border border-primary/20 bg-primary/10 px-4 py-3 text-sm text-primary">
+                The course API is currently unavailable. Start the backend server
+                on port 4000 to browse live course data.
+              </div>
+            )}
           </div>
         </div>
       </section>
@@ -123,12 +153,18 @@ export default async function CoursesPage({ searchParams }: CoursesPageProps) {
             <div className="mx-auto mb-6 flex size-24 items-center justify-center rounded-full bg-muted">
               <BookOpenIcon className="size-12 text-muted-foreground" />
             </div>
-            <h2 className="mb-2 text-2xl font-semibold">No courses found</h2>
+            <h2 className="mb-2 text-2xl font-semibold">
+              {backendUnavailable ? "Course data unavailable" : "No courses found"}
+            </h2>
             <p className="mb-8 text-muted-foreground">
-              Try adjusting your filters or search query to find what you&apos;re looking for
+              {backendUnavailable
+                ? "The frontend is running, but the backend API is offline. Start the server to load the course catalog."
+                : "Try adjusting your filters or search query to find what you're looking for"}
             </p>
             <Button asChild variant="outline">
-              <Link href="/courses">Clear all filters</Link>
+              <Link href="/courses">
+                {backendUnavailable ? "Refresh catalog" : "Clear all filters"}
+              </Link>
             </Button>
           </div>
         ) : (

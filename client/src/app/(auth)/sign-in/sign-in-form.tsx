@@ -40,6 +40,16 @@ const signInSchema = z.object({
 
 type SignInValues = z.infer<typeof signInSchema>;
 
+function getAuthErrorMessage(error: { message?: string | null } | null | undefined) {
+  const message = error?.message?.trim();
+
+  if (!message || /^something went wrong$/i.test(message)) {
+    return "Authentication is temporarily unavailable. Check the database connection and try again.";
+  }
+
+  return message;
+}
+
 export function SignInForm() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -71,7 +81,7 @@ export function SignInForm() {
     setLoading(false);
 
     if (error) {
-      setError(error.message || "Something went wrong");
+      setError(getAuthErrorMessage(error));
     } else {
       toast.success("Signed in successfully");
       router.push(redirect ?? "/dashboard");
@@ -90,7 +100,7 @@ export function SignInForm() {
     setLoading(false);
 
     if (error) {
-      setError(error.message || "Something went wrong");
+      setError(getAuthErrorMessage(error));
     }
   }
 

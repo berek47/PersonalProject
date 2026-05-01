@@ -1,4 +1,10 @@
-import { categoriesServerApi, coursesServerApi } from "@/lib/server-api";
+import {
+  type Category,
+  type Course,
+  categoriesServerApi,
+  coursesServerApi,
+  isServerApiUnavailable,
+} from "@/lib/server-api";
 import {
   AnimatedCounter,
   AnimatedGradientText,
@@ -29,16 +35,33 @@ import Link from "next/link";
 
 export default async function Home() {
   const session = await getServerSession();
-  const { data: categories } = await categoriesServerApi.getAll();
-  const { data: featuredCourses } = await coursesServerApi.getAll({ limit: 4 });
+  let categories: Category[] = [];
+  let featuredCourses: Course[] = [];
+  let backendUnavailable = false;
+
+  try {
+    const [categoriesResult, featuredCoursesResult] = await Promise.all([
+      categoriesServerApi.getAll(),
+      coursesServerApi.getAll({ limit: 4 }),
+    ]);
+
+    categories = categoriesResult.data;
+    featuredCourses = featuredCoursesResult.data;
+  } catch (error) {
+    if (isServerApiUnavailable(error)) {
+      backendUnavailable = true;
+    } else {
+      throw error;
+    }
+  }
 
   return (
     <main className="min-h-screen overflow-hidden">
-      <section className="relative overflow-hidden bg-gradient-to-br from-primary/10 via-background to-accent/10">
+      <section className="relative overflow-hidden bg-gradient-to-br from-primary/12 via-background to-accent/10">
         <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9ImN1cnJlbnRDb2xvciIgZmlsbC1vcGFjaXR5PSIwLjAzIj48Y2lyY2xlIGN4PSIzMCIgY3k9IjMwIiByPSIyIi8+PC9nPjwvZz48L3N2Zz4=')] opacity-50" />
 
-        <MorphingBlob className="left-10 top-20 h-72 w-72 bg-primary/20" />
-        <MorphingBlob className="bottom-20 right-10 h-96 w-96 bg-accent/20" />
+        <MorphingBlob className="left-10 top-20 h-72 w-72 bg-primary/24" />
+        <MorphingBlob className="bottom-20 right-10 h-96 w-96 bg-accent/18" />
 
         <FloatingElement className="absolute left-[15%] top-[20%]" duration={4} distance={15}>
           <div className="size-3 rounded-full bg-primary/40 blur-sm" />
@@ -54,7 +77,7 @@ export default async function Home() {
           <div className="grid items-center gap-12 lg:grid-cols-2">
             <div className="text-center lg:text-left">
               <FadeIn delay={0.1}>
-                <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-4 py-2 text-sm font-medium text-primary">
+                <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/8 px-4 py-2 text-sm font-medium text-primary shadow-sm shadow-primary/10">
                   <SparklesIcon className="size-4 animate-pulse" />
                   Start learning today
                 </div>
@@ -73,6 +96,15 @@ export default async function Home() {
                   find the perfect course to accelerate your career.
                 </p>
               </FadeIn>
+
+              {backendUnavailable && (
+                <FadeIn delay={0.5}>
+                  <div className="mx-auto mt-6 max-w-2xl rounded-2xl border border-primary/20 bg-primary/8 px-4 py-3 text-sm text-primary shadow-sm shadow-primary/10 lg:mx-0">
+                    Live course data is temporarily unavailable. Start the backend
+                    server on port 4000 to load categories and featured courses.
+                  </div>
+                </FadeIn>
+              )}
 
               <FadeIn delay={0.6}>
                 <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:justify-center lg:justify-start">
@@ -141,22 +173,22 @@ export default async function Home() {
             <SlideIn direction="right" delay={0.3} className="relative hidden lg:block">
               <FloatingElement duration={6} distance={8}>
                 <div className="relative mx-auto aspect-square max-w-md">
-                  <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-primary/20 to-accent/20 blur-xl" />
+                  <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-primary/28 to-accent/18 blur-xl" />
                   <div className="absolute inset-4 rounded-2xl bg-card shadow-2xl">
                     <div className="flex h-full flex-col items-center justify-center gap-6 p-8">
-                      <div className="rounded-full bg-primary/10 p-6">
-                        <GraduationCapIcon className="size-16 text-primary" />
+                      <div className="rounded-full bg-primary p-6 text-primary-foreground shadow-lg shadow-primary/20 dark:bg-primary/16 dark:text-primary dark:shadow-none">
+                        <GraduationCapIcon className="size-16" />
                       </div>
                       <div className="text-center">
                         <p className="text-2xl font-bold">Learn Anywhere</p>
                         <p className="text-muted-foreground">On any device, anytime</p>
                       </div>
                       <div className="grid w-full grid-cols-2 gap-4">
-                        <div className="rounded-lg bg-muted p-4 text-center">
+                        <div className="rounded-lg border border-primary/10 bg-primary/6 p-4 text-center dark:border-border dark:bg-muted">
                           <p className="text-2xl font-bold text-primary">50+</p>
                           <p className="text-xs text-muted-foreground">Courses</p>
                         </div>
-                        <div className="rounded-lg bg-muted p-4 text-center">
+                        <div className="rounded-lg border border-primary/10 bg-primary/6 p-4 text-center dark:border-border dark:bg-muted">
                           <p className="text-2xl font-bold text-primary">100%</p>
                           <p className="text-xs text-muted-foreground">Online</p>
                         </div>
@@ -181,8 +213,8 @@ export default async function Home() {
             ].map((stat) => (
               <StaggerItem key={stat.label}>
                 <div className="text-center">
-                  <div className="mx-auto mb-3 flex size-12 items-center justify-center rounded-full bg-primary/10">
-                    <stat.icon className="size-6 text-primary" />
+                  <div className="mx-auto mb-3 flex size-12 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-md shadow-primary/16 dark:bg-primary/16 dark:text-primary dark:shadow-none">
+                    <stat.icon className="size-6" />
                   </div>
                   <p className="text-3xl font-bold">
                     <AnimatedCounter value={stat.value} />
@@ -230,8 +262,8 @@ export default async function Home() {
                         href={`/courses?categoryId=${category.id}`}
                         className="group flex flex-col items-center gap-4 rounded-xl border bg-card p-6 transition-all hover:border-primary hover:shadow-lg hover:shadow-primary/10"
                       >
-                        <div className="rounded-full bg-primary/10 p-4 transition-all duration-300 group-hover:bg-primary group-hover:scale-110">
-                          <Icon className="size-8 text-primary transition-colors group-hover:text-primary-foreground" />
+                        <div className="rounded-full bg-primary p-4 text-primary-foreground shadow-md shadow-primary/16 transition-all duration-300 group-hover:scale-110 group-hover:shadow-lg group-hover:shadow-primary/24 dark:bg-primary/16 dark:text-primary dark:shadow-none dark:group-hover:bg-primary dark:group-hover:text-primary-foreground">
+                          <Icon className="size-8 transition-colors" />
                         </div>
                         <span className="text-center font-medium">
                           {category.name}
@@ -346,11 +378,11 @@ export default async function Home() {
             ].map((feature) => (
               <StaggerItem key={feature.title}>
                 <ScaleOnHover scale={1.02}>
-                  <div className="group relative rounded-2xl border bg-card p-8 transition-all hover:shadow-xl hover:shadow-primary/5">
-                    <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-primary/5 to-accent/5 opacity-0 transition-opacity group-hover:opacity-100" />
+                  <div className="group relative rounded-2xl border bg-card p-8 transition-all hover:shadow-xl hover:shadow-primary/8">
+                    <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-primary/6 to-accent/6 opacity-0 transition-opacity group-hover:opacity-100" />
                     <div className="relative">
-                      <div className="mb-4 inline-flex rounded-xl bg-primary/10 p-3 transition-all duration-300 group-hover:bg-primary group-hover:scale-110">
-                        <feature.icon className="size-6 text-primary transition-colors group-hover:text-primary-foreground" />
+                      <div className="mb-4 inline-flex rounded-xl bg-primary p-3 text-primary-foreground shadow-md shadow-primary/16 transition-all duration-300 group-hover:scale-110 group-hover:shadow-lg group-hover:shadow-primary/24 dark:bg-primary/16 dark:text-primary dark:shadow-none dark:group-hover:bg-primary dark:group-hover:text-primary-foreground">
+                        <feature.icon className="size-6 transition-colors" />
                       </div>
                       <h3 className="mb-2 text-xl font-semibold">{feature.title}</h3>
                       <p className="text-muted-foreground">{feature.description}</p>
@@ -363,14 +395,14 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="relative overflow-hidden bg-gradient-to-br from-primary/5 via-primary/10 to-accent/5 py-16 sm:py-24">
-        <div className="absolute -left-20 top-0 h-72 w-72 rounded-full bg-primary/10 blur-3xl" />
-        <div className="absolute -right-20 bottom-0 h-72 w-72 rounded-full bg-accent/10 blur-3xl" />
+      <section className="relative overflow-hidden bg-gradient-to-br from-primary/8 via-primary/6 to-accent/6 py-16 sm:py-24">
+        <div className="absolute -left-20 top-0 h-72 w-72 rounded-full bg-primary/14 blur-3xl" />
+        <div className="absolute -right-20 bottom-0 h-72 w-72 rounded-full bg-accent/12 blur-3xl" />
 
         <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9ImN1cnJlbnRDb2xvciIgZmlsbC1vcGFjaXR5PSIwLjAzIj48Y2lyY2xlIGN4PSIzMCIgY3k9IjMwIiByPSIyIi8+PC9nPjwvZz48L3N2Zz4=')] opacity-50" />
 
         <FadeInWhenVisible className="relative mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-4 py-2 text-sm font-medium text-primary">
+          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/8 px-4 py-2 text-sm font-medium text-primary shadow-sm shadow-primary/10">
             <SparklesIcon className="size-4" />
             Transform your career today
           </div>

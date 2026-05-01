@@ -1,34 +1,29 @@
-import { test, expect } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 
 test.describe("Homepage", () => {
-  test("should load the homepage", async ({ page }) => {
+  test("renders the hero and featured course content", async ({ page }) => {
     await page.goto("/");
-    await expect(page).toHaveTitle(/LearnHub/);
+
+    await expect(page).toHaveTitle(/BT Learn/i);
+    await expect(
+      page.getByRole("heading", { name: /unlock your potential/i })
+    ).toBeVisible();
+    await expect(
+      page.getByRole("link", { name: /explore courses/i })
+    ).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: /featured courses/i })
+    ).toBeVisible();
+    await expect(page.getByTestId("course-card").first()).toBeVisible();
   });
 
-  test("should display hero section", async ({ page }) => {
+  test("navigates from the hero to the course catalog", async ({ page }) => {
     await page.goto("/");
-    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-  });
 
-  test("should display featured courses", async ({ page }) => {
-    await page.goto("/");
-    // Wait for courses to load
-    await page.waitForSelector('[data-testid="course-card"], .course-card, article', { timeout: 10000 }).catch(() => {});
-    // Check that courses section exists
-    const coursesSection = page.locator("text=courses").first();
-    await expect(coursesSection).toBeVisible();
-  });
-
-  test("should navigate to courses page", async ({ page }) => {
-    await page.goto("/");
-    await page.click('a[href="/courses"]');
-    await expect(page).toHaveURL(/.*courses/);
-  });
-
-  test("should have working navigation", async ({ page }) => {
-    await page.goto("/");
-    // Check main nav links exist
-    await expect(page.locator('nav')).toBeVisible();
+    await page.getByRole("link", { name: /explore courses/i }).click();
+    await expect(page).toHaveURL(/\/courses$/);
+    await expect(
+      page.getByRole("heading", { name: /course catalog/i })
+    ).toBeVisible();
   });
 });

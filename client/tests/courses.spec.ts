@@ -1,80 +1,47 @@
-import { test, expect } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 
-test.describe("Courses", () => {
-  test("should display courses page", async ({ page }) => {
+test.describe("Catalog integration", () => {
+  test("shows live course cards and filtering controls", async ({ page }) => {
     await page.goto("/courses");
-    await expect(page).toHaveURL(/courses/);
+
+    await expect(
+      page.getByRole("heading", { name: /course catalog/i })
+    ).toBeVisible();
+    await expect(
+      page.getByPlaceholder(/search for courses, topics, or instructors/i)
+    ).toBeVisible();
+    await expect(page.getByTestId("course-card").first()).toBeVisible();
   });
 
-  test("should display course listings", async ({ page }) => {
+  test("submits a search and preserves the catalog route", async ({ page }) => {
     await page.goto("/courses");
-    // Wait for content to load
-    await page.waitForLoadState("networkidle");
-    // Check for course cards or course-related content
-    const content = await page.content();
-    expect(content.length).toBeGreaterThan(1000); // Page has content
-  });
 
-  test("should be able to search courses", async ({ page }) => {
-    await page.goto("/courses");
-    const searchInput = page.locator('input[type="search"], input[placeholder*="search" i]');
-    if (await searchInput.isVisible()) {
-      await searchInput.fill("web development");
-      await page.waitForTimeout(1000);
-      // Page should still be functional
-      await expect(page).toHaveURL(/courses/);
-    }
-  });
+    await page
+      .getByPlaceholder(/search for courses, topics, or instructors/i)
+      .fill("react");
+    await page.getByRole("button", { name: /^search$/i }).click();
 
-  test("should navigate to course detail page", async ({ page }) => {
-    await page.goto("/courses");
-    await page.waitForLoadState("networkidle");
-
-    // Try to click on first course link
-    const courseLink = page.locator('a[href^="/courses/"]').first();
-    if (await courseLink.isVisible()) {
-      await courseLink.click();
-      await expect(page).toHaveURL(/courses\/.+/);
-    }
-  });
-
-  test("should display course categories", async ({ page }) => {
-    await page.goto("/courses");
-    await page.waitForLoadState("networkidle");
-    // Check page has loaded with content
-    const body = page.locator("body");
-    await expect(body).toBeVisible();
+    await expect(page).toHaveURL(/\/courses\?search=react/);
+    await expect(page.getByText(/active filters:/i)).toBeVisible();
   });
 });
 
-test.describe("Course Detail", () => {
-  test("should display course information", async ({ page }) => {
-    // Navigate to a known course
+test.describe("Course detail e2e", () => {
+  test("opens a seeded course and shows lessons plus enrollment CTA", async ({
+    page,
+  }) => {
     await page.goto("/courses/complete-web-development-bootcamp");
-    await page.waitForLoadState("networkidle");
 
-    // Check for course title or content
-    const heading = page.locator("h1");
-    await expect(heading).toBeVisible();
-  });
+    await expect(
+      page.getByRole("heading", { name: /complete 2024 web development bootcamp/i })
+    ).toBeVisible();
+    await expect(page.getByText(/^Course Content$/)).toBeVisible();
+    await expect(page.getByText(/introduction to web development/i)).toBeVisible();
 
-  test("should display course curriculum", async ({ page }) => {
-    await page.goto("/courses/complete-web-development-bootcamp");
-    await page.waitForLoadState("networkidle");
+    const enrollmentCta = page
+      .getByRole("link", { name: /sign in to enroll/i })
+      .or(page.getByRole("button", { name: /enroll|continue learning/i }));
 
-    // Look for lessons or curriculum section
-    const content = await page.content();
-    expect(content.toLowerCase()).toMatch(/lesson|curriculum|chapter|module/);
-  });
-
-  test("should show enroll button for non-enrolled users", async ({ page }) => {
-    await page.goto("/courses/complete-web-development-bootcamp");
-    await page.waitForLoadState("networkidle");
-
-    // Look for enroll or sign in button
-    const enrollButton = page.locator('button:has-text("Enroll"), button:has-text("Sign in"), a:has-text("Sign in")');
-    // Button should exist (either enroll or sign in to enroll)
-    const count = await enrollButton.count();
-    expect(count).toBeGreaterThanOrEqual(0); // Page loads successfully
+    await expect(enrollmentCta.first()).toBeVisible();
   });
 });
