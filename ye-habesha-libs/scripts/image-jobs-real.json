@@ -1,0 +1,79 @@
+{
+  "style": {
+    "real": "RAW, UNRETOUCHED photograph of a real person, straight out of the camera, from a real fashion lookbook shoot in a photo studio in Addis Ababa. Shot on a Sony A7R V with an 85mm f/1.8 lens at f/8, ISO 100, one large softbox from the front-left and a white fill card, natural light falloff on the body. The model is an ordinary real person, not a beauty model and not an idealised face: natural facial asymmetry, real skin with visible pores, slightly uneven skin tone, a little natural shine on the forehead and nose, fine lines around the eyes when smiling, tiny blemishes, real under-eye texture, natural lips (no gloss), light everyday makeup or none, natural eyebrows with individual hairs, baby hairs and frizz at the hairline, individual hair strands. Relaxed natural posture as in a real lookbook photo: weight on one leg, shoulders slightly uneven, a small natural head tilt, arms relaxed, a soft genuine expression (not a posed grin). Real fabric with visible cotton weave, creases, natural drape and gravity, raised embroidery thread catching the light. Anatomically correct hands with five fingers, real knuckles and nails. It must NOT look like a doll, mannequin, wax figure, 3D render, CGI, video game character, illustration or AI beauty filter. No airbrushing, no smoothed skin, no perfect symmetry, no glossy plastic look. Full body from the top of the head to the feet with a small margin, centred, facing the camera."
+  },
+  "jobs": [
+    {
+      "name": "look-01-real",
+      "out": "assets-src/real/looks/look-01.png",
+      "style": "real",
+      "transparent": true,
+      "size": "MAX_PORTRAIT",
+      "ref": "assets-src/hq/looks/look-01.png",
+      "prompt": "The attached image is a reference for the OUTFIT ONLY: reproduce the garment cut, colours, tibeb embroidery pattern, jewellery and footwear exactly. Do NOT copy the face or the stiff pose; photograph a different, real-looking person of the same gender and a similar build. An Ethiopian woman with natural curly hair worn down, small gold earrings, wearing a floor-length white cotton habesha kemis (traditional Ethiopian dress) with a full A-line skirt, a wide vertical gold tibeb embroidered panel running from the neckline to the hem, gold embroidered cuffs, and a gold embroidered belt (mekenet) at the waist. Barefoot or simple gold sandals."
+    },
+    {
+      "name": "look-02-real",
+      "out": "assets-src/real/looks/look-02.png",
+      "style": "real",
+      "transparent": true,
+      "size": "MAX_PORTRAIT",
+      "ref": "assets-src/hq/looks/look-02.png",
+      "prompt": "The attached image is a reference for the OUTFIT ONLY: reproduce the garment cut, colours, tibeb embroidery pattern, jewellery and footwear exactly. Do NOT copy the face or the stiff pose; photograph a different, real-looking person of the same gender and a similar build. An Ethiopian woman with long dark curly hair, wearing a flowing white chiffon habesha kemis with long sleeves, a gold embroidered V-neck panel and gold geometric tibeb bands at the waist and down the front, and a sheer white netela shawl with a gold woven border draped over one shoulder."
+    },
+    {
+      "name": "look-03-real",
+      "out": "assets-src/real/looks/look-03.png",
+      "style": "real",
+      "transparent": true,
+      "size": "MAX_PORTRAIT",
+      "ref": "assets-src/hq/looks/look-03.png",
+      "prompt": "The attached image is a reference for the OUTFIT ONLY: reproduce the garment cut, colours, tibeb embroidery pattern, jewellery and footwear exactly. Do NOT copy the face or the stiff pose; photograph a different, real-looking person of the same gender and a similar build. An Ethiopian woman with hair in an low bun, wearing a modern fitted cream habesha dress with three-quarter sleeves, a bold gold geometric tibeb embroidered bodice band, gold belt and a wide gold tibeb band at the hem, contemporary tailoring."
+    },
+    {
+      "name": "look-04-real",
+      "out": "assets-src/real/looks/look-04.png",
+      "style": "real",
+      "transparent": true,
+      "size": "MAX_PORTRAIT",
+      "ref": "assets-src/hq/looks/look-04.png",
+      "prompt": "The attached image is a reference for the OUTFIT ONLY: reproduce the garment cut, colours, tibeb embroidery pattern, jewellery and footwear exactly. Do NOT copy the face or the stiff pose; photograph a different, real-looking person of the same gender and a similar build. A confident Ethiopian woman with long braids, wearing a contemporary off-the-shoulder cream habesha kemis with gold tibeb embroidered straps across the shoulders, a gold embroidered waist band, a long vertical gold tibeb stripe on the skirt, and gold embroidered arm cuffs on her upper arms."
+    },
+    {
+      "name": "look-05-real",
+      "out": "assets-src/real/looks/look-05.png",
+      "style": "real",
+      "transparent": true,
+      "size": "MAX_PORTRAIT",
+      "ref": "assets-src/hq/looks/look-05.png",
+      "prompt": "The attached image is a reference for the OUTFIT ONLY: reproduce the garment cut, colours, tibeb embroidery pattern, jewellery and footwear exactly. Do NOT copy the face or the stiff pose; photograph a different, real-looking person of the same gender and a similar build. A serene Ethiopian woman with braided hair, wearing a cream handwoven habesha kemis with long puffed sleeves, an emerald-green and gold tibeb embroidered neckline yoke, emerald and gold cuffs, a slim emerald and gold belt, and a wide emerald-green and gold tibeb border at the hem."
+    },
+    {
+      "name": "look-06-real",
+      "out": "assets-src/real/looks/look-06.png",
+      "style": "real",
+      "transparent": true,
+      "size": "MAX_PORTRAIT",
+      "ref": "assets-src/hq/looks/look-06.png",
+      "prompt": "The attached image is a reference for the OUTFIT ONLY: reproduce the garment cut, colours, tibeb embroidery pattern, jewellery and footwear exactly. Do NOT copy the face or the stiff pose; photograph a different, real-looking person of the same gender and a similar build. An Ethiopian man with short hair and a neat beard, wearing a traditional white Ethiopian men's outfit: a long white tunic with a gold embroidered mandarin collar and gold tibeb embroidered placket down the front and on the cuffs, slim white trousers, and a white gabi shawl with a gold border draped over one shoulder. Brown leather sandals."
+    },
+    {
+      "name": "look-07-real",
+      "out": "assets-src/real/looks/look-07.png",
+      "style": "real",
+      "transparent": true,
+      "size": "MAX_PORTRAIT",
+      "ref": "assets-src/hq/looks/look-07.png",
+      "prompt": "The attached image is a reference for the OUTFIT ONLY: reproduce the garment cut, colours, tibeb embroidery pattern, jewellery and footwear exactly. Do NOT copy the face or the stiff pose; photograph a different, real-looking person of the same gender and a similar build. A young Ethiopian man with a short fade haircut, wearing a modern cream Ethiopian habesha shirt with a gold and black geometric tibeb embroidered band collar and chest panel, long sleeves with embroidered cuffs, and tailored cream trousers. Dark brown leather loafers."
+    },
+    {
+      "name": "look-08-real",
+      "out": "assets-src/real/looks/look-08.png",
+      "style": "real",
+      "transparent": true,
+      "size": "MAX_PORTRAIT",
+      "ref": "assets-src/hq/looks/look-08.png",
+      "prompt": "The attached image is a reference for the OUTFIT ONLY: reproduce the garment cut, colours, tibeb embroidery pattern, jewellery and footwear exactly. Do NOT copy the face or the stiff pose; photograph a different, real-looking person of the same gender and a similar build. An Ethiopian bride wearing a traditional Ethiopian wedding outfit: a white habesha kemis covered with heavy ornate gold tibeb embroidery, a floor-length black velvet kaba cape with dense gold embroidery on the edges and shoulders worn over it, and a delicate gold crown headpiece on her hair. Gold jewellery."
+    }
+  ]
+}

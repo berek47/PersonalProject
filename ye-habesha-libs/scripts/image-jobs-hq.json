@@ -1,0 +1,160 @@
+{
+ "style": {
+  "look": "Studio fashion photograph, soft large key light from the front-left with gentle natural shadows. REAL PHOTOGRAPH, indistinguishable from a professional fashion campaign shot on a full-frame camera with an 85mm prime lens. Real human skin with visible pores, natural texture, fine baby hairs and slight natural imperfections; individual hair strands and flyaways; visible cotton weave, raised embroidery thread and real fabric folds; anatomically correct hands with five natural fingers; natural relaxed expression and real eyes with catchlights. Not airbrushed, not retouched smooth, no plastic or waxy skin, no CGI, no 3D render, no illustration, no painterly look. Full body from the top of the head to the feet with a small margin, standing naturally, centered.",
+  "editorial": "Cinematic editorial photograph with warm golden available light and deep green and brown shadows, shallow depth of field. REAL PHOTOGRAPH, indistinguishable from a professional fashion campaign shot on a full-frame camera with an 85mm prime lens. Real human skin with visible pores, natural texture, fine baby hairs and slight natural imperfections; individual hair strands and flyaways; visible cotton weave, raised embroidery thread and real fabric folds; anatomically correct hands with five natural fingers; natural relaxed expression and real eyes with catchlights. Not airbrushed, not retouched smooth, no plastic or waxy skin, no CGI, no 3D render, no illustration, no painterly look."
+ },
+ "jobs": [
+  {
+   "name": "look-01-hq",
+   "out": "assets-src/hq/looks/look-01.png",
+   "style": "look",
+   "transparent": true,
+   "size": "MAX_PORTRAIT",
+   "ref": "assets-src/images/looks/look-01.png",
+   "prompt": "Recreate the SAME person wearing the EXACT same outfit as the attached reference (identical garment cut, colours, tibeb embroidery pattern, accessories and footwear) in the same standing pose. A graceful Ethiopian woman with natural curly hair worn down, small gold earrings, wearing a floor-length white cotton habesha kemis (traditional Ethiopian dress) with a full A-line skirt, a wide vertical gold tibeb embroidered panel running from the neckline to the hem, gold embroidered cuffs, and a gold embroidered belt (mekenet) at the waist. Barefoot or simple gold sandals."
+  },
+  {
+   "name": "look-02-hq",
+   "out": "assets-src/hq/looks/look-02.png",
+   "style": "look",
+   "transparent": true,
+   "size": "MAX_PORTRAIT",
+   "ref": "assets-src/images/looks/look-02.png",
+   "prompt": "Recreate the SAME person wearing the EXACT same outfit as the attached reference (identical garment cut, colours, tibeb embroidery pattern, accessories and footwear) in the same standing pose. An elegant Ethiopian woman with long dark curly hair, wearing a flowing white chiffon habesha kemis with long sleeves, a gold embroidered V-neck panel and gold geometric tibeb bands at the waist and down the front, and a sheer white netela shawl with a gold woven border draped over one shoulder."
+  },
+  {
+   "name": "look-03-hq",
+   "out": "assets-src/hq/looks/look-03.png",
+   "style": "look",
+   "transparent": true,
+   "size": "MAX_PORTRAIT",
+   "ref": "assets-src/images/looks/look-03.png",
+   "prompt": "Recreate the SAME person wearing the EXACT same outfit as the attached reference (identical garment cut, colours, tibeb embroidery pattern, accessories and footwear) in the same standing pose. A stylish Ethiopian woman with hair in an elegant low bun, wearing a modern fitted cream habesha dress with three-quarter sleeves, a bold gold geometric tibeb embroidered bodice band, gold belt and a wide gold tibeb band at the hem, contemporary tailoring."
+  },
+  {
+   "name": "look-04-hq",
+   "out": "assets-src/hq/looks/look-04.png",
+   "style": "look",
+   "transparent": true,
+   "size": "MAX_PORTRAIT",
+   "ref": "assets-src/images/looks/look-04.png",
+   "prompt": "Recreate the SAME person wearing the EXACT same outfit as the attached reference (identical garment cut, colours, tibeb embroidery pattern, accessories and footwear) in the same standing pose. A confident Ethiopian woman with long braids, wearing a contemporary off-the-shoulder cream habesha kemis with gold tibeb embroidered straps across the shoulders, a gold embroidered waist band, a long vertical gold tibeb stripe on the skirt, and gold embroidered arm cuffs on her upper arms."
+  },
+  {
+   "name": "look-05-hq",
+   "out": "assets-src/hq/looks/look-05.png",
+   "style": "look",
+   "transparent": true,
+   "size": "MAX_PORTRAIT",
+   "ref": "assets-src/images/looks/look-05.png",
+   "prompt": "Recreate the SAME person wearing the EXACT same outfit as the attached reference (identical garment cut, colours, tibeb embroidery pattern, accessories and footwear) in the same standing pose. A serene Ethiopian woman with braided hair, wearing a cream handwoven habesha kemis with long puffed sleeves, an emerald-green and gold tibeb embroidered neckline yoke, emerald and gold cuffs, a slim emerald and gold belt, and a wide emerald-green and gold tibeb border at the hem."
+  },
+  {
+   "name": "look-06-hq",
+   "out": "assets-src/hq/looks/look-06.png",
+   "style": "look",
+   "transparent": true,
+   "size": "MAX_PORTRAIT",
+   "ref": "assets-src/images/looks/look-06.png",
+   "prompt": "Recreate the SAME person wearing the EXACT same outfit as the attached reference (identical garment cut, colours, tibeb embroidery pattern, accessories and footwear) in the same standing pose. A handsome Ethiopian man with short hair and a neat beard, wearing a traditional white Ethiopian men's outfit: a long white tunic with a gold embroidered mandarin collar and gold tibeb embroidered placket down the front and on the cuffs, slim white trousers, and a white gabi shawl with a gold border draped over one shoulder. Brown leather sandals."
+  },
+  {
+   "name": "look-07-hq",
+   "out": "assets-src/hq/looks/look-07.png",
+   "style": "look",
+   "transparent": true,
+   "size": "MAX_PORTRAIT",
+   "ref": "assets-src/images/looks/look-07.png",
+   "prompt": "Recreate the SAME person wearing the EXACT same outfit as the attached reference (identical garment cut, colours, tibeb embroidery pattern, accessories and footwear) in the same standing pose. A young Ethiopian man with a short fade haircut, wearing a modern cream Ethiopian habesha shirt with a gold and black geometric tibeb embroidered band collar and chest panel, long sleeves with embroidered cuffs, and tailored cream trousers. Dark brown leather loafers."
+  },
+  {
+   "name": "look-08-hq",
+   "out": "assets-src/hq/looks/look-08.png",
+   "style": "look",
+   "transparent": true,
+   "size": "MAX_PORTRAIT",
+   "ref": "assets-src/images/looks/look-08.png",
+   "prompt": "Recreate the SAME person wearing the EXACT same outfit as the attached reference (identical garment cut, colours, tibeb embroidery pattern, accessories and footwear) in the same standing pose. A radiant Ethiopian bride wearing a traditional Ethiopian wedding outfit: a white habesha kemis covered with heavy ornate gold tibeb embroidery, a regal floor-length black velvet kaba cape with dense gold embroidery on the edges and shoulders worn over it, and a delicate gold crown headpiece on her hair. Gold jewellery."
+  },
+  {
+   "name": "hero-dark-hq",
+   "out": "assets-src/hq/hero-dark.png",
+   "style": "editorial",
+   "size": "MAX_LANDSCAPE",
+   "ref": "assets-src/images/hero-dark.png",
+   "prompt": "Recreate the attached reference image with the same people, clothing, composition and setting, but as a real photograph. Same composition as the reference: the woman sits on the right third of the frame looking left; the left half is dark and calm for headline text. Warm dark interior with carved wooden arches, clay pots and candle light."
+  },
+  {
+   "name": "hero-light-hq",
+   "out": "assets-src/hq/hero-light.png",
+   "style": "editorial",
+   "size": "MAX_LANDSCAPE",
+   "ref": "assets-src/images/hero-light.png",
+   "prompt": "Recreate the attached reference image with the same people, clothing, composition and setting, but as a real photograph. Same composition as the reference: the woman sits on the right third looking left; the left half is a soft bright cream wall for headline text. Bright sunlit cream interior with arches, clay pots and plants."
+  },
+  {
+   "name": "col-women-hq",
+   "out": "assets-src/hq/collections/women.png",
+   "style": "editorial",
+   "size": "MAX_LANDSCAPE",
+   "ref": "assets-src/images/collections/women.png",
+   "prompt": "Recreate the attached reference image with the same people, clothing, composition and setting, but as a real photograph. Same composition as the reference."
+  },
+  {
+   "name": "col-men-hq",
+   "out": "assets-src/hq/collections/men.png",
+   "style": "editorial",
+   "size": "MAX_LANDSCAPE",
+   "ref": "assets-src/images/collections/men.png",
+   "prompt": "Recreate the attached reference image with the same people, clothing, composition and setting, but as a real photograph. Same composition as the reference."
+  },
+  {
+   "name": "col-wedding-hq",
+   "out": "assets-src/hq/collections/wedding.png",
+   "style": "editorial",
+   "size": "MAX_LANDSCAPE",
+   "ref": "assets-src/images/collections/wedding.png",
+   "prompt": "Recreate the attached reference image with the same people, clothing, composition and setting, but as a real photograph. Same composition as the reference."
+  },
+  {
+   "name": "story-hq",
+   "out": "assets-src/hq/story.png",
+   "style": "editorial",
+   "size": "MAX_LANDSCAPE",
+   "ref": "assets-src/images/story.png",
+   "prompt": "Recreate the attached reference image with the same people, clothing, composition and setting, but as a real photograph. Same composition as the reference: macro close-up of hands on gold tibeb embroidery on white handwoven cotton."
+  },
+  {
+   "name": "community-1-hq",
+   "out": "assets-src/hq/community/community-1.png",
+   "style": "editorial",
+   "size": "MAX_LANDSCAPE",
+   "ref": "assets-src/images/community/community-1.png",
+   "prompt": "Recreate the attached reference image with the same people, clothing, composition and setting, but as a real photograph. Same scene as the reference, candid lifestyle moment."
+  },
+  {
+   "name": "community-2-hq",
+   "out": "assets-src/hq/community/community-2.png",
+   "style": "editorial",
+   "size": "MAX_LANDSCAPE",
+   "ref": "assets-src/images/community/community-2.png",
+   "prompt": "Recreate the attached reference image with the same people, clothing, composition and setting, but as a real photograph. Same scene as the reference, candid lifestyle moment."
+  },
+  {
+   "name": "community-3-hq",
+   "out": "assets-src/hq/community/community-3.png",
+   "style": "editorial",
+   "size": "MAX_LANDSCAPE",
+   "ref": "assets-src/images/community/community-3.png",
+   "prompt": "Recreate the attached reference image with the same people, clothing, composition and setting, but as a real photograph. Same scene as the reference, candid lifestyle moment."
+  },
+  {
+   "name": "community-4-hq",
+   "out": "assets-src/hq/community/community-4.png",
+   "style": "editorial",
+   "size": "MAX_LANDSCAPE",
+   "ref": "assets-src/images/community/community-4.png",
+   "prompt": "Recreate the attached reference image with the same people, clothing, composition and setting, but as a real photograph. Same scene as the reference, candid lifestyle moment."
+  }
+ ]
+}

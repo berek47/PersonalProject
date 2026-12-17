@@ -1,0 +1,244 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ---------- Design tokens ---------- */
+:root,
+[data-theme="dark"] {
+  --bg: #0a1210;
+  --bg-alt: #0d1714;
+  --surface: #101b17;
+  --surface-2: #14211c;
+  --line: rgba(201, 162, 77, 0.2);
+  --line-strong: rgba(201, 162, 77, 0.45);
+  --text: #f4ecdc;
+  --muted: #b6ab95;
+  --gold: #d0a750;
+  --gold-2: #b68a33;
+  --gold-3: #e8c87c;
+  --on-gold: #1b1408;
+  --stage: #0c1512;
+  --stage-glow: rgba(208, 167, 80, 0.16);
+  --shadow: rgba(0, 0, 0, 0.55);
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg: #fbf7f0;
+  --bg-alt: #f4ece0;
+  --surface: #ffffff;
+  --surface-2: #f8f2e8;
+  --line: rgba(160, 120, 50, 0.2);
+  --line-strong: rgba(160, 120, 50, 0.45);
+  --text: #2a2017;
+  --muted: #7b6c5a;
+  --gold: #b8862f;
+  --gold-2: #9c6f22;
+  --gold-3: #d3a95a;
+  --on-gold: #ffffff;
+  --stage: #f6f0e6;
+  --stage-glow: rgba(184, 134, 47, 0.14);
+  --shadow: rgba(80, 55, 20, 0.18);
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-alt: var(--bg-alt);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-gold: var(--gold);
+  --color-gold-2: var(--gold-2);
+  --color-gold-3: var(--gold-3);
+  --color-on-gold: var(--on-gold);
+  --color-stage: var(--stage);
+
+  --font-sans: var(--font-jost), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-cormorant), ui-serif, Georgia, serif;
+  --font-display: var(--font-cinzel), ui-serif, Georgia, serif;
+
+  --ease-lux: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- Base ---------- */
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+::selection {
+  background: var(--gold);
+  color: var(--on-gold);
+}
+
+/* ---------- Utilities ---------- */
+@utility container-lux {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+@utility eyebrow {
+  font-family: var(--font-display);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  color: var(--gold);
+}
+
+@utility section-title {
+  font-family: var(--font-display);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+  color: var(--text);
+}
+
+@utility text-gold-gradient {
+  background: linear-gradient(100deg, var(--gold-2), var(--gold-3) 45%, var(--gold) 70%, var(--gold-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.95rem 1.75rem;
+  border-radius: 2px;
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--on-gold);
+  background: linear-gradient(135deg, var(--gold-2), var(--gold) 45%, var(--gold-3) 100%);
+  background-size: 200% 100%;
+  background-position: 0% 0;
+  box-shadow: 0 10px 30px -12px var(--gold);
+  transition: background-position 0.6s var(--ease-lux), transform 0.3s var(--ease-lux), box-shadow 0.3s;
+  &:hover {
+    background-position: 100% 0;
+    transform: translateY(-1px);
+    box-shadow: 0 14px 34px -12px var(--gold);
+  }
+}
+
+@utility btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.9rem 1.6rem;
+  border-radius: 2px;
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  border: 1px solid var(--line-strong);
+  transition: background-color 0.3s, border-color 0.3s, color 0.3s;
+  &:hover {
+    border-color: var(--gold);
+    background: color-mix(in oklab, var(--gold) 10%, transparent);
+  }
+}
+
+@utility link-gold {
+  color: var(--gold);
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: gap 0.3s var(--ease-lux), color 0.3s;
+  &:hover {
+    gap: 0.8rem;
+    color: var(--gold-3);
+  }
+}
+
+@utility card-lux {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Stage backdrop used behind transparent model cut-outs */
+.stage-bg {
+  background:
+    radial-gradient(60% 55% at 50% 38%, var(--stage-glow), transparent 70%),
+    radial-gradient(120% 80% at 50% 120%, color-mix(in oklab, var(--gold) 10%, transparent), transparent 60%),
+    var(--stage);
+}
+
+/* Theme-dependent visibility (avoids hydration flashes) */
+[data-theme="dark"] .light-only,
+[data-theme="light"] .dark-only {
+  display: none !important;
+}
+
+/* Grain overlay for a tactile, photographic feel */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  mix-blend-mode: overlay;
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+@keyframes scroll-hint {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(6px);
+    opacity: 0.4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}

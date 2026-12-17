@@ -1,0 +1,343 @@
+{
+  "style": {
+    "model": "Luxury fashion e-commerce photograph. Full-body shot of a single model standing upright facing the camera in a relaxed, elegant pose, the ENTIRE figure from the top of the head down to the feet visible with a small margin, centered in frame. Soft, even, high-end studio lighting; photorealistic skin and fabric texture; sharp focus; extremely detailed embroidery.",
+    "piece": "Luxury e-commerce product photograph of a single item, ghost-mannequin or neatly arranged product shot, centered, the entire item visible with a generous margin, soft even studio lighting, photorealistic fabric, thread and metal detail.",
+    "editorial": "Cinematic luxury fashion campaign photograph, warm golden candle-like light, rich deep-green and dark-brown shadows, photorealistic, shallow depth of field, high-end magazine quality."
+  },
+  "jobs": [
+    {
+      "name": "look-01",
+      "out": "public/images/looks/look-01.png",
+      "style": "model",
+      "transparent": true,
+      "prompt": "A graceful Ethiopian woman with natural curly hair worn down, small gold earrings, wearing a floor-length white cotton habesha kemis (traditional Ethiopian dress) with a full A-line skirt, a wide vertical gold tibeb embroidered panel running from the neckline to the hem, gold embroidered cuffs, and a gold embroidered belt (mekenet) at the waist. Barefoot or simple gold sandals."
+    },
+    {
+      "name": "look-02",
+      "out": "public/images/looks/look-02.png",
+      "style": "model",
+      "transparent": true,
+      "prompt": "An elegant Ethiopian woman with long dark curly hair, wearing a flowing white chiffon habesha kemis with long sleeves, a gold embroidered V-neck panel and gold geometric tibeb bands at the waist and down the front, and a sheer white netela shawl with a gold woven border draped over one shoulder."
+    },
+    {
+      "name": "look-03",
+      "out": "public/images/looks/look-03.png",
+      "style": "model",
+      "transparent": true,
+      "prompt": "A stylish Ethiopian woman with hair in an elegant low bun, wearing a modern fitted cream habesha dress with three-quarter sleeves, a bold gold geometric tibeb embroidered bodice band, gold belt and a wide gold tibeb band at the hem, contemporary tailoring."
+    },
+    {
+      "name": "look-04",
+      "out": "public/images/looks/look-04.png",
+      "style": "model",
+      "transparent": true,
+      "prompt": "A confident Ethiopian woman with long braids, wearing a contemporary off-the-shoulder cream habesha kemis with gold tibeb embroidered straps across the shoulders, a gold embroidered waist band, a long vertical gold tibeb stripe on the skirt, and gold embroidered arm cuffs on her upper arms."
+    },
+    {
+      "name": "look-05",
+      "out": "public/images/looks/look-05.png",
+      "style": "model",
+      "transparent": true,
+      "prompt": "A serene Ethiopian woman with braided hair, wearing a cream handwoven habesha kemis with long puffed sleeves, an emerald-green and gold tibeb embroidered neckline yoke, emerald and gold cuffs, a slim emerald and gold belt, and a wide emerald-green and gold tibeb border at the hem."
+    },
+    {
+      "name": "look-06",
+      "out": "public/images/looks/look-06.png",
+      "style": "model",
+      "transparent": true,
+      "prompt": "A handsome Ethiopian man with short hair and a neat beard, wearing a traditional white Ethiopian men's outfit: a long white tunic with a gold embroidered mandarin collar and gold tibeb embroidered placket down the front and on the cuffs, slim white trousers, and a white gabi shawl with a gold border draped over one shoulder. Brown leather sandals."
+    },
+    {
+      "name": "look-07",
+      "out": "public/images/looks/look-07.png",
+      "style": "model",
+      "transparent": true,
+      "prompt": "A young Ethiopian man with a short fade haircut, wearing a modern cream Ethiopian habesha shirt with a gold and black geometric tibeb embroidered band collar and chest panel, long sleeves with embroidered cuffs, and tailored cream trousers. Dark brown leather loafers."
+    },
+    {
+      "name": "look-08",
+      "out": "public/images/looks/look-08.png",
+      "style": "model",
+      "transparent": true,
+      "prompt": "A radiant Ethiopian bride wearing a traditional Ethiopian wedding outfit: a white habesha kemis covered with heavy ornate gold tibeb embroidery, a regal floor-length black velvet kaba cape with dense gold embroidery on the edges and shoulders worn over it, and a delicate gold crown headpiece on her hair. Gold jewellery."
+    },
+    {
+      "name": "look-01-a",
+      "out": "public/images/pieces/look-01-a.png",
+      "style": "piece",
+      "transparent": true,
+      "size": "1024x1024",
+      "ref": "assets-src/images/looks/look-01.png",
+      "prompt": "Ghost-mannequin shot of only the white habesha kemis dress from the reference (no person), front view."
+    },
+    {
+      "name": "look-01-b",
+      "out": "public/images/pieces/look-01-b.png",
+      "style": "piece",
+      "transparent": true,
+      "size": "1024x1024",
+      "ref": "assets-src/images/looks/look-01.png",
+      "prompt": "Only the gold embroidered mekenet belt from the reference outfit, laid flat in a gentle curve."
+    },
+    {
+      "name": "look-01-c",
+      "out": "public/images/pieces/look-01-c.png",
+      "style": "piece",
+      "transparent": true,
+      "size": "1024x1024",
+      "ref": "assets-src/images/looks/look-01.png",
+      "prompt": "A pair of handcrafted Ethiopian gold filigree STUD earrings: small flower-shaped gold studs exactly like the ones the woman wears in the reference photo (look closely at her ears). Shown as a pair, front view, product photo."
+    },
+    {
+      "name": "look-02-a",
+      "out": "public/images/pieces/look-02-a.png",
+      "style": "piece",
+      "transparent": true,
+      "size": "1024x1024",
+      "ref": "assets-src/images/looks/look-02.png",
+      "prompt": "Ghost-mannequin shot of only the white chiffon habesha kemis from the reference (no person, no shawl), front view."
+    },
+    {
+      "name": "look-02-b",
+      "out": "public/images/pieces/look-02-b.png",
+      "style": "piece",
+      "transparent": true,
+      "size": "1024x1024",
+      "ref": "assets-src/images/looks/look-02.png",
+      "prompt": "Only the sheer white netela shawl with the gold woven border from the reference, neatly folded."
+    },
+    {
+      "name": "look-02-c",
+      "out": "public/images/pieces/look-02-c.png",
+      "style": "piece",
+      "transparent": true,
+      "size": "1024x1024",
+      "ref": "assets-src/images/looks/look-02.png",
+      "prompt": "A delicate gold chain necklace with an ornate Ethiopian Orthodox cross pendant, laid flat."
+    },
+    {
+      "name": "look-03-a",
+      "out": "public/images/pieces/look-03-a.png",
+      "style": "piece",
+      "transparent": true,
+      "size": "1024x1024",
+      "ref": "assets-src/images/looks/look-03.png",
+      "prompt": "Ghost-mannequin shot of only the modern cream habesha dress from the reference (no person), front view."
+    },
+    {
+      "name": "look-03-b",
+      "out": "public/images/pieces/look-03-b.png",
+      "style": "piece",
+      "transparent": true,
+      "size": "1024x1024",
+      "ref": "assets-src/images/looks/look-03.png",
+      "prompt": "A small structured cream clutch bag covered with the same gold geometric tibeb embroidery as the reference dress."
+    },
+    {
+      "name": "look-03-c",
+      "out": "public/images/pieces/look-03-c.png",
+      "style": "piece",
+      "transparent": true,
+      "size": "1024x1024",
+      "ref": "assets-src/images/looks/look-03.png",
+      "prompt": "A stack of three engraved Ethiopian gold bangles, arranged overlapping."
+    },
+    {
+      "name": "look-04-a",
+      "out": "public/images/pieces/look-04-a.png",
+      "style": "piece",
+      "transparent": true,
+      "size": "1024x1024",
+      "ref": "assets-src/images/looks/look-04.png",
+      "prompt": "Ghost-mannequin shot of only the off-the-shoulder cream habesha kemis from the reference (no person), front view."
+    },
+    {
+      "name": "look-04-b",
+      "out": "public/images/pieces/look-04-b.png",
+      "style": "piece",
+      "transparent": true,
+      "size": "1024x1024",
+      "ref": "assets-src/images/looks/look-04.png",
+      "prompt": "Only the pair of gold tibeb embroidered fabric arm cuffs from the reference outfit, side by side."
+    },
+    {
+      "name": "look-04-c",
+      "out": "public/images/pieces/look-04-c.png",
+      "style": "piece",
+      "transparent": true,
+      "size": "1024x1024",
+      "ref": "assets-src/images/looks/look-04.png",
+      "prompt": "An ornate Ethiopian gold hair ornament pin with filigree flower design."
+    },
+    {
+      "name": "look-05-a",
+      "out": "public/images/pieces/look-05-a.png",
+      "style": "piece",
+      "transparent": true,
+      "size": "1024x1024",
+      "ref": "assets-src/images/looks/look-05.png",
+      "prompt": "Ghost-mannequin shot of only the cream kemis with emerald-green and gold tibeb from the reference (no person), front view."
+    },
+    {
+      "name": "look-05-b",
+      "out": "public/images/pieces/look-05-b.png",
+      "style": "piece",
+      "transparent": true,
+      "size": "1024x1024",
+      "ref": "assets-src/images/looks/look-05.png",
+      "prompt": "A cream handwoven netela shawl with an emerald-green and gold tibeb border matching the reference, neatly folded."
+    },
+    {
+      "name": "look-05-c",
+      "out": "public/images/pieces/look-05-c.png",
+      "style": "piece",
+      "transparent": true,
+      "size": "1024x1024",
+      "ref": "assets-src/images/looks/look-05.png",
+      "prompt": "A handcrafted Ethiopian silver-and-gold beaded necklace with a large Ethiopian cross pendant, laid flat."
+    },
+    {
+      "name": "look-06-a",
+      "out": "public/images/pieces/look-06-a.png",
+      "style": "piece",
+      "transparent": true,
+      "size": "1024x1024",
+      "ref": "assets-src/images/looks/look-06.png",
+      "prompt": "Ghost-mannequin shot of only the men's white tunic with gold embroidered mandarin collar and placket from the reference (no person), front view."
+    },
+    {
+      "name": "look-06-b",
+      "out": "public/images/pieces/look-06-b.png",
+      "style": "piece",
+      "transparent": true,
+      "size": "1024x1024",
+      "ref": "assets-src/images/looks/look-06.png",
+      "prompt": "Only the white gabi shawl with gold border from the reference, neatly folded."
+    },
+    {
+      "name": "look-06-c",
+      "out": "public/images/pieces/look-06-c.png",
+      "style": "piece",
+      "transparent": true,
+      "size": "1024x1024",
+      "ref": "assets-src/images/looks/look-06.png",
+      "prompt": "A pair of handmade brown leather men's sandals, three-quarter view."
+    },
+    {
+      "name": "look-07-a",
+      "out": "public/images/pieces/look-07-a.png",
+      "style": "piece",
+      "transparent": true,
+      "size": "1024x1024",
+      "ref": "assets-src/images/looks/look-07.png",
+      "prompt": "Ghost-mannequin shot of only the cream men's habesha shirt with gold and black tibeb collar from the reference (no person), front view."
+    },
+    {
+      "name": "look-07-b",
+      "out": "public/images/pieces/look-07-b.png",
+      "style": "piece",
+      "transparent": true,
+      "size": "1024x1024",
+      "ref": "assets-src/images/looks/look-07.png",
+      "prompt": "Only the tailored cream trousers from the reference outfit, neatly folded."
+    },
+    {
+      "name": "look-07-c",
+      "out": "public/images/pieces/look-07-c.png",
+      "style": "piece",
+      "transparent": true,
+      "size": "1024x1024",
+      "ref": "assets-src/images/looks/look-07.png",
+      "prompt": "A pair of dark brown leather loafers, three-quarter view."
+    },
+    {
+      "name": "look-08-a",
+      "out": "public/images/pieces/look-08-a.png",
+      "style": "piece",
+      "transparent": true,
+      "size": "1024x1024",
+      "ref": "assets-src/images/looks/look-08.png",
+      "prompt": "Ghost-mannequin shot of only the black velvet kaba bridal cape with dense gold embroidery from the reference (no person), front view."
+    },
+    {
+      "name": "look-08-b",
+      "out": "public/images/pieces/look-08-b.png",
+      "style": "piece",
+      "transparent": true,
+      "size": "1024x1024",
+      "ref": "assets-src/images/looks/look-08.png",
+      "prompt": "Ghost-mannequin shot of only the white bridal habesha kemis with heavy gold tibeb embroidery from the reference (no person, no cape), front view."
+    },
+    {
+      "name": "look-08-c",
+      "out": "public/images/pieces/look-08-c.png",
+      "style": "piece",
+      "transparent": true,
+      "size": "1024x1024",
+      "ref": "assets-src/images/looks/look-08.png",
+      "prompt": "Only the delicate gold bridal crown headpiece from the reference, three-quarter view."
+    },
+    {
+      "name": "hero-light",
+      "out": "public/images/hero-light.png",
+      "size": "1536x1024",
+      "prompt": "Luxury fashion editorial photograph in a bright, airy, sunlit cream and ivory interior with soft arches, clay pots and green plants. A beautiful Ethiopian woman with an elegant updo and gold hair ornament, wearing a white habesha kemis with rich gold tibeb embroidery down the front panel, cuffs and a gold embroidered belt, sits gracefully on the right third of the frame looking to the left. The left half of the frame is a soft, bright, uncluttered cream wall leaving space for headline text. Warm natural light, shallow depth of field, photorealistic."
+    },
+    {
+      "name": "col-women",
+      "out": "public/images/collections/women.png",
+      "style": "editorial",
+      "size": "1536x1024",
+      "prompt": "An elegant Ethiopian woman with voluminous curly hair wearing a white habesha kemis with gold tibeb embroidery, three-quarter portrait from the waist up, standing on the right side of the frame in a warm dark interior with carved wood and brass lamps. The lower left of the frame is darker, calm space."
+    },
+    {
+      "name": "col-men",
+      "out": "public/images/collections/men.png",
+      "style": "editorial",
+      "size": "1536x1024",
+      "prompt": "A handsome Ethiopian man with a neat beard wearing a white traditional tunic with gold embroidered mandarin collar and placket, three-quarter portrait from the waist up, standing on the right side of the frame, looking off to the side, against a dark deep-green moody background. The lower left of the frame is darker, calm space."
+    },
+    {
+      "name": "col-wedding",
+      "out": "public/images/collections/wedding.png",
+      "style": "editorial",
+      "size": "1536x1024",
+      "prompt": "An Ethiopian bride and groom facing each other in traditional white wedding outfits with heavy gold tibeb embroidery, waist-up portrait, in front of an ornate carved gold and dark wood wall, warm romantic light. The lower left of the frame is darker, calm space."
+    },
+    {
+      "name": "story",
+      "out": "public/images/story.png",
+      "style": "editorial",
+      "size": "1536x1024",
+      "prompt": "Extreme close-up macro photograph of a woman's hands gently touching rich gold tibeb embroidery on white handwoven Ethiopian cotton fabric; intricate geometric gold thread patterns, a crafted Ethiopian cross motif visible, soft warm side light revealing texture."
+    },
+    {
+      "name": "community-1",
+      "out": "public/images/community/community-1.png",
+      "style": "editorial",
+      "size": "1536x1024",
+      "prompt": "A joyful group of three Ethiopian women and one man in white habesha clothing with gold embroidery, laughing together at a family celebration in a warm traditional home, candid lifestyle photo."
+    },
+    {
+      "name": "community-2",
+      "out": "public/images/community/community-2.png",
+      "style": "editorial",
+      "size": "1536x1024",
+      "prompt": "Three Ethiopian friends, two women and one man, wearing white and cream habesha outfits with gold tibeb, posing together in a warm wooden interior at a holiday gathering, candid lifestyle photo."
+    },
+    {
+      "name": "community-3",
+      "out": "public/images/community/community-3.png",
+      "style": "editorial",
+      "size": "1536x1024",
+      "prompt": "An Ethiopian woman in a white habesha kemis with gold tibeb pouring traditional coffee from a black clay jebena during a coffee ceremony, with incense smoke, warm home interior, candid lifestyle photo."
+    },
+    {
+      "name": "community-4",
+      "out": "public/images/community/community-4.png",
+      "style": "editorial",
+      "size": "1536x1024",
+      "prompt": "A smiling Ethiopian woman in a white habesha kemis with gold embroidery standing beside large clay pots in a warm rustic courtyard at golden hour, candid lifestyle photo."
+    }
+  ]
+}
